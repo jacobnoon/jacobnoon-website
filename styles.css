@@ -1282,6 +1282,15 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
 .jn-blase::after { content: ''; position: absolute; left: 1.6em; top: calc(100% - 1px); width: 1em; height: .8em; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .jn-blase--hell { background: #fff; color: var(--dark); }
 
+/* Fotos: zweispaltig neben Text, mobil gestapelt. Schwarzweiss, damit Gruen der einzige Farbton bleibt. */
+.jn-zweispalt { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.jn-foto { width: 100%; height: auto; display: block; border-radius: 2px; }
+.jn-foto--klein { max-width: 380px; justify-self: end; }
+@media (max-width: 800px) {
+  .jn-zweispalt { grid-template-columns: 1fr; gap: 1.75rem; }
+  .jn-foto--klein { max-width: 240px; justify-self: start; }
+}
+
 @media (max-width: 800px) {
   /* Hero mobil: oben ein weisses Feld mit Label und Foto, der Oberkoerper endet genau an der Kante zur dunklen Buehne.
      Jacobs Entscheidung vom 11.12.2026. Desktop bleibt unveraendert. */
