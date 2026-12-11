@@ -62,7 +62,7 @@
     return path.startsWith('/schnabeltrifftohr') || path.startsWith('/needy-podcast') || path.startsWith('/scheiterheiter') || path.startsWith('/konflikt-check');
   }
 
-  const langToggle = `<li><a href="${getOtherLangUrl()}" style="font-weight:700;color:var(--green) !important;">${isEN ? 'DE' : 'EN'}</a></li>`;
+  const langToggle = `<li><a href="${getOtherLangUrl()}" style="font-weight:700;box-shadow:inset 0 -2px 0 var(--green);">${isEN ? 'DE' : 'EN'}</a></li>`;
 
   const navLinks = isEN ? `
     <li><a href="/en/about/"${isActive('/en/about/') ? ' class="active"' : ''}>About</a></li>

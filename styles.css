@@ -71,7 +71,7 @@ html { scroll-behavior: smooth; font-size: 16px; }
 body {
   font-family: 'DM Sans', sans-serif;
   font-weight: 400;
-  color: #1a1a1a;
+  color: var(--dark);
   background: #fff;
   line-height: 1.65;
 }
@@ -98,11 +98,29 @@ p:last-child { margin-bottom: 0; }
 /* ---------- Colours ---------- */
 :root {
   --green: #4CC265;
+  --green-hover: #3aad52;
   --dark: #111114;
   --mid: #2a2a2e;
+  --white: #fff;
+  --soft-white: #F9FAFB;
   --light-grey: #f5f5f5;
   --border: #e2e2e2;
   --text-muted: #666;
+  --body-grey: #5B6166;
+  --on-dark-muted: #C7CBCE;
+  --spot: rgba(255,244,214,0.22);
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --marker-tilt: -1.5deg;
+  --marker-pad-top: .08em;
+  --marker-pad-x: .25em;
+  --marker-pad-bottom: .11em;
+  --marker-gap: .19em;
+  --marker-glow: 0 10px 30px rgba(76,194,101,0.25);
+  --card-lift: 0 14px 30px rgba(0,0,0,0.12);
+  --line-strong: 3px;
+  --line-hair: 1px;
+  --line-top: 4px;
 }
 
 /* ---------- Layout ---------- */
@@ -161,11 +179,11 @@ p:last-child { margin-bottom: 0; }
 }
 
 .nav__links a:hover,
-.nav__links a.active { color: var(--green); }
+.nav__links a.active { color: var(--dark); box-shadow: inset 0 -2px 0 var(--green); }
 
 .nav__cta {
   background: var(--green);
-  color: #fff !important;
+  color: var(--dark) !important;
   padding: 0.5rem 1.2rem;
   border-radius: 3px;
   font-weight: 700 !important;
@@ -248,7 +266,7 @@ p:last-child { margin-bottom: 0; }
 }
 
 .nav__dropdown__trigger:hover,
-.nav__dropdown__trigger.active { color: var(--green); }
+.nav__dropdown__trigger.active { color: var(--dark); box-shadow: inset 0 -2px 0 var(--green); }
 
 .nav__dropdown__menu {
   display: none;
@@ -285,7 +303,7 @@ p:last-child { margin-bottom: 0; }
 }
 
 .nav__dropdown__menu li a:hover,
-.nav__dropdown__menu li a.active { color: var(--green); }
+.nav__dropdown__menu li a.active { color: var(--dark); box-shadow: inset 3px 0 0 var(--green); }
 
 @media (max-width: 768px) {
   .nav__dropdown__trigger {
@@ -311,7 +329,9 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: var(--dark);
+  background:
+    radial-gradient(ellipse 34% 109% at 67% -10%, var(--spot) 0%, rgba(255,244,214,.08) 45%, rgba(17,17,20,0) 75%),
+    var(--dark);
   color: #fff;
   padding: 6rem 0 5rem;
   position: relative;
@@ -420,12 +440,14 @@ p:last-child { margin-bottom: 0; }
 
 .btn--primary {
   background: var(--green);
-  color: #fff;
+  color: var(--dark);
 }
 
 .btn--primary:hover {
-  background: #3aad52;
+  background: var(--green-hover);
 }
+
+.btn:focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
 
 .btn--outline {
   background: transparent;
@@ -452,7 +474,10 @@ p:last-child { margin-bottom: 0; }
   border-top: 3px solid var(--green);
   padding: 2rem;
   border-radius: 2px;
+  transition: box-shadow 0.2s, transform 0.2s;
 }
+
+.card:hover { box-shadow: var(--card-lift); transform: translateY(-2px); }
 
 .card h3 { margin-bottom: 0.75rem; }
 
@@ -463,7 +488,7 @@ p:last-child { margin-bottom: 0; }
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--body-grey);
   margin-bottom: 0.75rem;
 }
 
@@ -490,7 +515,9 @@ p:last-child { margin-bottom: 0; }
 
 .dark-section p { color: rgba(255,255,255,0.75); }
 
-.dark-section .section-label { color: var(--green); }
+.dark-section .section-label,
+.hero .section-label,
+.footer .section-label { color: var(--green); }
 
 /* ---------- Green accent lines (content pages) ---------- */
 .content-header {
@@ -529,24 +556,36 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* ---------- Testimonials ---------- */
-.testimonial {
-  background: var(--light-grey);
-  padding: 2rem;
-  border-left: 4px solid var(--green);
-  border-radius: 0 2px 2px 0;
-}
+.testimonial { padding: 0.5rem 0 0; }
 
 .testimonial__text {
+  position: relative;
+  background: var(--dark);
+  color: #fff;
   font-style: italic;
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  color: var(--mid);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  padding: 1.4rem 1.6rem 1.5rem;
+  margin-bottom: 1.6rem;
+  transform: rotate(var(--marker-tilt));
+}
+
+.testimonial__text::after {
+  content: '';
+  position: absolute;
+  left: 1.8rem;
+  top: calc(100% - 1px);
+  width: 1.1rem;
+  height: 0.9rem;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 .testimonial__author {
   font-weight: 700;
   font-size: 0.85rem;
   color: var(--dark);
+  padding-left: 1.8rem;
 }
 
 /* ---------- Logos / Referenzen ---------- */
@@ -919,8 +958,8 @@ p:last-child { margin-bottom: 0; }
   background: var(--dark);
   color: #fff;
   padding: 1.5rem 2rem;
-  border-left: 4px solid var(--green);
-  border-radius: 0 2px 2px 0;
+  border-top: var(--line-strong) solid var(--green);
+  border-radius: 2px;
   margin: 2rem 0;
   font-family: 'Oswald', sans-serif;
   font-size: 1.1rem;
@@ -1167,14 +1206,14 @@ p:last-child { margin-bottom: 0; }
 .legal-page .legal-block {
   background: var(--light-grey);
   padding: 1.5rem 1.75rem;
-  border-left: 4px solid var(--green);
+  border-top: var(--line-strong) solid var(--green);
   margin: 1.5rem 0;
-  border-radius: 0 2px 2px 0;
+  border-radius: 2px;
 }
 
 .legal-page .legal-block p { margin-bottom: 0.3rem; }
-.legal-page a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-.legal-page a:hover { color: #3aad52; }
+.legal-page a { color: var(--dark); text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.legal-page a:hover { text-decoration-color: var(--green-hover); }
 
 /* ---------- Utilities ---------- */
 .text-green { color: var(--green); }
@@ -1192,6 +1231,64 @@ p:last-child { margin-bottom: 0; }
   background: linear-gradient(to right, var(--green), transparent);
   border: none;
   margin: 3rem 0;
+}
+
+/* ===========================================================
+   DESIGN SYSTEM "JACOB NOON": Marker, Buehne, Claim, Sprechblase
+   Schief dreht, gerade haelt fest. Ein schiefer Marker pro Ansicht.
+   =========================================================== */
+.jn-marker {
+  display: inline-block; margin: 0; white-space: nowrap;
+  padding: var(--marker-pad-top) var(--marker-pad-x) var(--marker-pad-bottom);
+  background: var(--green); color: var(--dark);
+  font-family: var(--font-display); font-weight: 700;
+  line-height: 1; letter-spacing: .014em; text-transform: uppercase;
+  border-radius: 0;
+  transform: rotate(var(--marker-tilt));
+}
+.jn-marker--glow { box-shadow: var(--marker-glow); }   /* nur auf dark */
+.jn-marker--flach { transform: none; }                  /* Merksatz und Schluesselwort auf Weiss */
+.jn-marker--gemischt { text-transform: none; letter-spacing: .01em; line-height: 1.1; }
+
+.jn-buehne {
+  background:
+    radial-gradient(ellipse 34% 109% at 67% -10%, var(--spot) 0%, rgba(255,244,214,.08) 45%, rgba(17,17,20,0) 75%),
+    var(--dark);
+  color: #fff;
+}
+
+.jn-claim {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--marker-gap);
+  font-family: var(--font-display); font-weight: 700;
+  line-height: 1; letter-spacing: .014em; text-transform: uppercase;
+}
+.jn-claim__setup { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap; }
+.jn-claim__zeile { display: flex; align-items: center; gap: .28em; }   /* Setup-Wort und Marker in einer Zeile */
+.hero h1.jn-claim { font-size: clamp(1.9rem, 4.4vw, 3.6rem); margin-bottom: 1.75rem; }
+
+.jn-kante { position: relative; height: 9px; }
+.jn-kante::before, .jn-kante::after { content: ''; position: absolute; left: 0; right: 0; background: var(--green); }
+.jn-kante::before { top: 0; height: var(--line-strong); }
+.jn-kante::after { bottom: 0; height: var(--line-hair); opacity: .5; }
+
+.jn-blase {
+  position: relative; display: inline-block; max-width: 24em; margin: 0 0 .8em; padding: .8em 1.2em .9em;
+  background: var(--dark); color: #fff;
+  font-style: italic; font-size: 1.35rem; line-height: 1.35;
+  transform: rotate(var(--marker-tilt));
+}
+.jn-blase::after { content: ''; position: absolute; left: 1.6em; top: calc(100% - 1px); width: 1em; height: .8em; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.jn-blase--hell { background: #fff; color: var(--dark); }
+
+@media (max-width: 800px) {
+  /* Claim braucht die volle Breite: Label neben dem kleinen Foto, Claim darunter */
+  .hero__head { flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+  .hero__head-text { display: contents; }
+  .hero__head .hero__label { order: 1; flex: 1; min-width: 0; margin-bottom: 0.4rem; }
+  .hero__head .hero__portrait-mobile { order: 2; width: 26%; max-width: 96px; align-self: flex-end; margin-top: 0; }
+  .hero__head h1.jn-claim { order: 3; flex: 0 0 100%; margin: 0.9rem 0 0; }
+  .hero h1.jn-claim { font-size: clamp(1.5rem, 7.7vw, 2.6rem); }
+  .testimonial__text { transform: rotate(-1deg); }
 }
 
 /* ===========================================================
