@@ -138,9 +138,9 @@ Nicht Teil der Webseite, liegen aber im Ordner: `FIX-CONFIG.bat`, `GITHUB-REPARA
 ## 8 · Offene To-Dos
 
 ### Jetzt
-- [ ] Gedankenstriche in den Seitentexten ersetzen (Vorher/Nachher-Runde mit Jacob)
-- [ ] Search Console: frische Daten ziehen, dann Blog-Block (`/insights/improspiele/`, `/insights/emotionskreis/`, `/insights/story-spine/`), Meta-Descriptions der 16 Schnabel-Figurenseiten, EN-Zwillinge der vier DE-Themenseiten
-- [ ] Alte Hilfsdateien aus dem OneDrive-Ordner entfernen (`FIX-CONFIG.bat`, `GITHUB-REPARATUR.ps1`, `*.backup-*`, `.git/stale-*`)
+- [ ] SEO: einen Text bauen, der auf `/trainings/konfliktmanagement/` einzahlt (Position 44 trotz 774 Impressionen)
+- [ ] Restliche Fotos einbauen und nach der Bearbeitung alle Vorschauen tauschen; Hero und Vita mit neuem Porträt
+- [ ] Die zehn `*.backup-*`-Dateien auch auf GitHub löschen (lokal sind sie weg)
 
 ### Shop
 - [ ] **VerpackG-Registrierung** bei ZSVR (lucid.verpackungsregister.org), Pflicht für B2C-Versand
@@ -166,6 +166,10 @@ Nicht Teil der Webseite, liegen aber im Ordner: `FIX-CONFIG.bat`, `GITHUB-REPARA
   - Startseite DE: „KONFLIKT IST KEIN BUG, SONDERN [EIN FEATURE.]", „sondern" bewusst weiß außerhalb des Markers. Startseite EN: „[IT'S A FEATURE.]" komplett im Marker (Jacobs Entscheidung).
   - EN: „One goal: agency." statt „capability."
 - ✅ **Stufe 3** (live über Pull Request #2): schiefer Marker in den Heroes der Unterseiten, flacher Marker in je einem Abschnittstitel, grüne Wörter auf Weiß entfernt, Ränder links durch Linie oben ersetzt. Hero der Startseiten mobil (Jacobs Entscheidung): oben ein weißes Feld mit Label und Foto, der Oberkörper endet genau an der Kante zur dunklen Bühne, darunter der Claim. Die Desktop-Version bleibt, wie sie ist.
+- ✅ **Texte** (Pull Request #3): 268 Gedankenstriche auf 37 Seiten ersetzt (Komma, nach fettem Begriff Doppelpunkt, vor neuem Hauptsatz Punkt; Liste in `2026-12-11_jacobnoon_Gedankenstriche-vorher-nachher.md`). Trainings-Hero heißt jetzt „Trainings, die knistern." Meta-Descriptions für die 16 Schnabel-Figurenseiten.
+- ✅ **Abschnitt Online-Trainings** auf `/trainings/#online` und `/en/trainings/#online`: Jacobs Studio-Geschichte (Pandemie, Teleprompter für Blickkontakt, Kamera an, Selbstwirksamkeit).
+- ✅ **Neue Fotos** (Shooting Jenny Penas, 9.12.2026, nur aus Jacobs Auswahl von 15, Ordner `Claude-Ordner/2026-12-09_Portrait-Fotos_Jenny-Penas/01_Alle-Vorschauen/02_Meine-Auswahl-15`): `foto-online-studio.jpg` (Nr. 1, Titelfolien auf die grünen Screens montiert), `foto-coaching.jpg` (Nr. 17), `foto-mediation.jpg` (Nr. 43), `foto-flipchart-feed.jpg` (Nr. 7), `foto-404.jpg` (Nr. 52). Alle schwarzweiß, die Folien bleiben farbig. Die Fotos sind unbearbeitete Vorschauen und werden gegen die bearbeiteten Fassungen getauscht. Noch nicht verwendet: Nr. 4, 11, 24, 26, 27, 32, 36, 37, 40, 58. Die KI-Porträts (Aragon) kommen nicht auf die Seite.
+- **Search Console** (drei Monate bis 9.12.2026): 158 Klicks, 2.730 Impressionen (Juli: 53 und 828). Stärkste Seite `/schnabeltrifftohr/` (65 Klicks, 1.069 Impressionen). `/trainings/konfliktmanagement/` hat 774 Impressionen auf Position 44, dort fehlen Inhalte und Links von außen. Blog-Block und EN-Zwillinge sind vorerst zurückgestellt.
 - Regeln fürs Weiterbauen: ein schiefer Marker pro Ansicht, ein flacher pro Abschnitt, höchstens vier Wörter, Grün als Schrift nur auf Dunkel. Die Schnabel-trifft-Ohr-Seiten und die Konflikt-Check-App behalten ihr eigenes Erscheinungsbild.
 
 ### November 2026 (3.11.)
