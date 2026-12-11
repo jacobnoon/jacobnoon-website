@@ -138,7 +138,6 @@ Nicht Teil der Webseite, liegen aber im Ordner: `FIX-CONFIG.bat`, `GITHUB-REPARA
 ## 8 · Offene To-Dos
 
 ### Jetzt
-- [ ] Redesign Stufe 3 prüfen und mergen (Marker und Regeln auf Vita, Coaching, Trainings, Themenseiten, Scheiter Heiter, DE und EN)
 - [ ] Gedankenstriche in den Seitentexten ersetzen (Vorher/Nachher-Runde mit Jacob)
 - [ ] Search Console: frische Daten ziehen, dann Blog-Block (`/insights/improspiele/`, `/insights/emotionskreis/`, `/insights/story-spine/`), Meta-Descriptions der 16 Schnabel-Figurenseiten, EN-Zwillinge der vier DE-Themenseiten
 - [ ] Alte Hilfsdateien aus dem OneDrive-Ordner entfernen (`FIX-CONFIG.bat`, `GITHUB-REPARATUR.ps1`, `*.backup-*`, `.git/stale-*`)
@@ -166,7 +165,7 @@ Nicht Teil der Webseite, liegen aber im Ordner: `FIX-CONFIG.bat`, `GITHUB-REPARA
   - `styles.css`: Tokens, Bühne im Hero (Licht von oben), Marker (`.jn-marker`, schief im Hero, `--flach` auf Weiß, `--gemischt` für Groß- und Kleinschreibung), Claim (`.jn-claim`), Sprechblase für Kundenstimmen (`.testimonial`), Buttons Anthrazit auf Grün, Labels grau statt grün, kein farbiger Rand links, Karten heben sich beim Hover.
   - Startseite DE: „KONFLIKT IST KEIN BUG, SONDERN [EIN FEATURE.]", „sondern" bewusst weiß außerhalb des Markers. Startseite EN: „[IT'S A FEATURE.]" komplett im Marker (Jacobs Entscheidung).
   - EN: „One goal: agency." statt „capability."
-- ✅ **Stufe 3** (im Branch, noch zu mergen): schiefer Marker in den Heroes der Unterseiten, flacher Marker in je einem Abschnittstitel, grüne Wörter auf Weiß entfernt, Ränder links durch Linie oben ersetzt. Mobil steht das kleine Hero-Foto auf einer grünen Linie.
+- ✅ **Stufe 3** (live über Pull Request #2): schiefer Marker in den Heroes der Unterseiten, flacher Marker in je einem Abschnittstitel, grüne Wörter auf Weiß entfernt, Ränder links durch Linie oben ersetzt. Hero der Startseiten mobil (Jacobs Entscheidung): oben ein weißes Feld mit Label und Foto, der Oberkörper endet genau an der Kante zur dunklen Bühne, darunter der Claim. Die Desktop-Version bleibt, wie sie ist.
 - Regeln fürs Weiterbauen: ein schiefer Marker pro Ansicht, ein flacher pro Abschnitt, höchstens vier Wörter, Grün als Schrift nur auf Dunkel. Die Schnabel-trifft-Ohr-Seiten und die Konflikt-Check-App behalten ihr eigenes Erscheinungsbild.
 
 ### November 2026 (3.11.)

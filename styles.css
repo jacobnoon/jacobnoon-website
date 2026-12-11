@@ -1283,15 +1283,15 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
 .jn-blase--hell { background: #fff; color: var(--dark); }
 
 @media (max-width: 800px) {
-  /* Claim braucht die volle Breite: Label neben dem kleinen Foto, Claim darunter */
-  .hero__head { flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+  /* Hero mobil: oben ein weisses Feld mit Label und Foto, der Oberkoerper endet genau an der Kante zur dunklen Buehne.
+     Jacobs Entscheidung vom 11.12.2026. Desktop bleibt unveraendert. */
+  .hero.hero--portrait { padding-top: 0 !important; }
+  .hero--portrait::before { display: none; }
+  .hero__head { flex-wrap: wrap; align-items: flex-end; justify-content: space-between; row-gap: 0; margin: 0 -1.5rem 1.25rem; padding: 1.4rem 1.5rem 0; background: #fff; }
   .hero__head-text { display: contents; }
-  .hero__head .hero__label { order: 1; flex: 1; min-width: 0; margin-bottom: 0.7rem; }
-  .hero__head .hero__portrait-mobile { order: 2; width: 34%; max-width: 132px; align-self: flex-end; margin: 0; filter: none; }
-  /* Buehnenkante: das Foto steht auf der Linie, statt im Raum zu schweben */
-  .hero__head::after { content: ''; order: 3; flex: 0 0 100%; height: var(--line-strong); background: var(--green); }
-  .hero__head h1.jn-claim { order: 4; flex: 0 0 100%; margin: 1.3rem 0 0; }
-  .hero--portrait { padding-top: 1.5rem !important; }
+  .hero__head .hero__label { order: 1; flex: 1; min-width: 0; margin-bottom: 1.1rem; color: var(--dark); }
+  .hero__head .hero__portrait-mobile { order: 2; width: 40%; max-width: 150px; align-self: flex-end; margin: 0; filter: none; }
+  .hero__head h1.jn-claim { order: 3; flex: 0 0 100%; box-sizing: content-box; margin: 0 -1.5rem; padding: 1.6rem 1.5rem 0; background: var(--dark); }
   .hero h1.jn-claim { font-size: clamp(1.5rem, 7.7vw, 2.6rem); }
   /* lange Marker duerfen auf schmalen Schirmen umbrechen */
   h1 .jn-marker--gemischt, h2 .jn-marker--gemischt { white-space: normal; }
