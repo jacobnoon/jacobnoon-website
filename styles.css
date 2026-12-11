@@ -1249,6 +1249,8 @@ p:last-child { margin-bottom: 0; }
 .jn-marker--glow { box-shadow: var(--marker-glow); }   /* nur auf dark */
 .jn-marker--flach { transform: none; }                  /* Merksatz und Schluesselwort auf Weiss */
 .jn-marker--gemischt { text-transform: none; letter-spacing: .01em; line-height: 1.1; }
+h1 .jn-marker--gemischt, h2 .jn-marker--gemischt { padding: .06em .22em .1em; margin: .08em 0; }
+h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
 
 .jn-buehne {
   background:
@@ -1284,10 +1286,15 @@ p:last-child { margin-bottom: 0; }
   /* Claim braucht die volle Breite: Label neben dem kleinen Foto, Claim darunter */
   .hero__head { flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
   .hero__head-text { display: contents; }
-  .hero__head .hero__label { order: 1; flex: 1; min-width: 0; margin-bottom: 0.4rem; }
-  .hero__head .hero__portrait-mobile { order: 2; width: 26%; max-width: 96px; align-self: flex-end; margin-top: 0; }
-  .hero__head h1.jn-claim { order: 3; flex: 0 0 100%; margin: 0.9rem 0 0; }
+  .hero__head .hero__label { order: 1; flex: 1; min-width: 0; margin-bottom: 0.7rem; }
+  .hero__head .hero__portrait-mobile { order: 2; width: 34%; max-width: 132px; align-self: flex-end; margin: 0; filter: none; }
+  /* Buehnenkante: das Foto steht auf der Linie, statt im Raum zu schweben */
+  .hero__head::after { content: ''; order: 3; flex: 0 0 100%; height: var(--line-strong); background: var(--green); }
+  .hero__head h1.jn-claim { order: 4; flex: 0 0 100%; margin: 1.3rem 0 0; }
+  .hero--portrait { padding-top: 1.5rem !important; }
   .hero h1.jn-claim { font-size: clamp(1.5rem, 7.7vw, 2.6rem); }
+  /* lange Marker duerfen auf schmalen Schirmen umbrechen */
+  h1 .jn-marker--gemischt, h2 .jn-marker--gemischt { white-space: normal; }
   .testimonial__text { transform: rotate(-1deg); }
 }
 
