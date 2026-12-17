@@ -1403,9 +1403,9 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
   .hero__portrait img { width: 124%; max-width: none; margin: 0 -18% 0 -6%; }
 }
 
-/* Foto rechts im dunklen Hero der Trainingsseite (Jacob, 17.12.2026), ab 1000px. Raender im Bild selbst weich ausgeblendet. */
+/* Freigestelltes Foto rechts im dunklen Hero von Trainings (9453) und Coaching (9533), ab 1000px (Jacob, 17.12.2026). */
 .hero__bild { display: none; }
 @media (min-width: 1000px) {
-  .hero__bild { display: block; position: absolute; right: 0; bottom: 0; height: 94%; width: auto; max-width: none; pointer-events: none; }
+  .hero__bild { display: block; position: absolute; right: 6%; bottom: 0; height: 96%; width: auto; max-width: none; pointer-events: none; }
   .hero > .container { position: relative; z-index: 1; }
 }
