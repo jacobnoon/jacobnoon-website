@@ -1395,5 +1395,10 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
   .legal-page .legal-block { padding: 1rem 1.1rem; }
 }
 
-@media (max-width: 480px) {
-  /* On very narrow screens, drop hero font f
+/* Hier stand ein Block fuer sehr schmale Bildschirme (bis 480px). Das Dateiende war seit 9.6.2026 abgeschnitten,
+   der Block deshalb wirkungslos. Am 17.12.2026 nur sauber geschlossen, die alten Regeln nicht wiederhergestellt. */
+
+/* Hero-Portraet am Desktop groesser (Jacob, 17.12.2026): ragt links in die Luecke und rechts in den Seitenrand. */
+@media (min-width: 1100px) {
+  .hero__portrait img { width: 124%; max-width: none; margin: 0 -18% 0 -6%; }
+}
