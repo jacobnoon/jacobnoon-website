@@ -1408,4 +1408,5 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
 @media (min-width: 1000px) {
   .hero__bild { display: block; position: absolute; right: 6%; bottom: 0; height: 96%; width: auto; max-width: none; pointer-events: none; }
   .hero > .container { position: relative; z-index: 1; }
+  .hero__bild--breit { right: 3%; height: 88%; }
 }
