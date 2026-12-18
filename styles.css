@@ -1411,3 +1411,22 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
   .hero__bild--breit { right: 3%; height: 88%; }
   .hero__bild--scheinwerfer { right: 0; top: 0; height: 100%; }
 }
+
+/* Mobil (unter 1000px): Hero-Foto der Unterseiten wie auf der Startseite. Oben ein weisses Feld mit Label und Foto,
+   das Foto endet an der Kante zur dunklen Buehne. Vita: Scheinwerfer als dunkle Buehnenkante oben (Jacob, 18.12.2026). */
+.hero__bild-mobil { display: none; }
+@media (max-width: 999px) {
+  .hero.hero--kopf { padding-top: 0 !important; }
+  .hero--kopf::before { display: none; }
+  .hero__kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: 0 -1.5rem 1.6rem; padding: 1.4rem 1.5rem 0; background: #fff; }
+  .hero__kopf .hero__label { flex: 1; min-width: 0; margin-bottom: 1.1rem; color: var(--dark); }
+  .hero__bild-mobil { display: block; width: 40%; max-width: 160px; height: auto; flex-shrink: 0; }
+  .hero__bild-mobil[src*="trainings"] { width: 52%; max-width: 240px; }
+  .hero__kopf--buehne { flex-direction: column; align-items: stretch; background: none; padding: 0 0 0 1.5rem; margin-bottom: 1.4rem; }
+  .hero__kopf--buehne .hero__bild-mobil { order: -1; align-self: flex-end; width: 100%; max-width: 620px; margin: 0; }
+  .hero__kopf--buehne .hero__label { color: var(--green); margin: 0.3rem 0 1rem; }
+}
+@media (max-width: 800px) {
+  .hero__kopf { margin: 0 -1.25rem 1.4rem; padding: 1.2rem 1.25rem 0; }
+  .hero__kopf--buehne { padding: 0 0 0 1.25rem; }
+}
