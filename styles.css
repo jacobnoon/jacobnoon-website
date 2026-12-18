@@ -1430,3 +1430,10 @@ h1 .jn-marker--gemischt:not(.jn-marker--flach) { margin: .14em 0 .1em; }
   .hero__kopf { margin: 0 -1.25rem 1.4rem; padding: 1.2rem 1.25rem 0; }
   .hero__kopf--buehne { padding: 0 0 0 1.25rem; }
 }
+
+/* Vita: Portrait mobil direkt unter "Trainer. Dramaturg des Lernens." statt ganz unten in der Seitenleiste (Jacob, 18.12.2026). */
+.vita-foto-mobil { display: none; }
+@media (max-width: 800px) {
+  .vita-foto-mobil { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 0 1.75rem; border-radius: 2px; box-shadow: 0 6px 32px rgba(0,0,0,0.1); }
+  .vita-foto-seite { display: none; }
+}
