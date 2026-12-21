@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ear We Go · Jacob Noon</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<!-- Platzhalter für alle QR-Adressen unter /earwego/ (siehe _redirects).
+     Sobald es unter /earwego/<name>/index.html eine echte Seite gibt,
+     hat sie automatisch Vorrang vor diesem Platzhalter. -->
+
+<section class="hero" style="padding:5rem 0 4rem;">
+  <div class="container" style="max-width:800px;">
+    <div class="hero__label">Ear We Go</div>
+    <h1 id="ewg-titel">Ear We Go</h1>
+    <p class="hero__sub">This page is on its way. Your card already knows where to find it, the content follows soon.</p>
+    <p class="hero__sub" lang="de">Diese Seite ist unterwegs. Deine Karte kennt den Weg schon, der Inhalt folgt bald.</p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var namen = {
+      robin: 'Robin', sasha: 'Sasha', jules: 'Jules', billie: 'Billie',
+      dylan: 'Dylan', max: 'Max', sam: 'Sam', danny: 'Danny',
+      situations: 'Situations'
+    };
+    var teile = window.location.pathname.toLowerCase().split('/').filter(Boolean);
+    var name = namen[teile[1]];
+    if (teile[0] === 'earwego' && name) {
+      document.getElementById('ewg-titel').textContent = name;
+      document.title = name + ' · Ear We Go · Jacob Noon';
+    }
+  })();
+</script>
+<script src="/components.js"></script>
+</body>
+</html>

@@ -8,3 +8,11 @@
 # Trainings-Downloads (per QR-Code verteilt) aus dem Index halten.
 /downloads/*
   X-Robots-Tag: noindex, nofollow
+
+# Ear We Go: Seiten hinter den QR-Codes der Karten, noch nicht oeffentlich.
+/earwego
+  X-Robots-Tag: noindex, nofollow
+/earwego/*
+  X-Robots-Tag: noindex, nofollow
+/earwego.html
+  X-Robots-Tag: noindex, nofollow
