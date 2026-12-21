@@ -66,6 +66,15 @@
 /dt                                        /downloads/design-thinking/                       302
 
 # ============================================================================
+# Ear We Go: QR-Adressen der Karten (robin, sasha, jules, billie, dylan, max,
+# sam, danny, situations). Platzhalter, bis die echten Seiten stehen.
+# 200 = Rewrite ohne force: eine echte Datei unter /earwego/<name>/index.html
+# hat spaeter automatisch Vorrang.
+# ============================================================================
+/earwego                                   /earwego.html                                     200
+/earwego/*                                 /earwego.html                                     200
+
+# ============================================================================
 # Language routing (DACH + deutsche Browsersprache → /de/, sonst /en/)
 # ============================================================================
 /  /de/  302  Country=de,at,ch
