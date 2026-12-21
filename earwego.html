@@ -9,6 +9,19 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
+  .ewg-kopf { background: #111114; border-bottom: 1px solid rgba(255,255,255,0.15); position: sticky; top: 0; z-index: 100; }
+  .ewg-kopf__innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.8rem; padding-bottom: 0.8rem; }
+  .ewg-kopf__marke { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; }
+  .ewg-kopf nav { display: flex; gap: 1.25rem; }
+  .ewg-kopf nav a { color: rgba(255,255,255,0.75); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ewg-kopf nav a:hover { color: #fff; }
+  .ewg-fuss { background: #111114; color: rgba(255,255,255,0.7); padding: 2.5rem 0 3rem; font-size: 0.9rem; }
+  .ewg-fuss__innen { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+  .ewg-fuss__von { display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.6); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ewg-fuss__von img { width: 110px; height: auto; display: block; }
+  .ewg-fuss p { max-width: 520px; margin: 0; }
+  .ewg-fuss__links a { color: #fff; }
+  .ewg-fuss__links a:hover { text-decoration: underline; }
   .ewg-seite[hidden] { display: none; }
   .ewg-zurueck { font-size: 0.85rem; color: rgba(255,255,255,0.5); display: inline-block; margin-bottom: 1rem; }
   .ewg-name { font-size: clamp(2.2rem, 6vw, 3.4rem); color: #fff; margin-bottom: 0.5rem; line-height: 1.05; }
@@ -65,7 +78,16 @@
      /earwego die Uebersicht. Erzeugt am 21.12.2026 aus dem Regelwerk (06_Ear-We-Go/00_Regelwerk).
      Noch nicht oeffentlich: noindex, nicht in Navigation, Sitemap oder llms.txt. -->
 
-<h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Ear We Go</h1>
+<header class="ewg-kopf">
+  <div class="container ewg-kopf__innen">
+    <a href="/earwego" class="ewg-kopf__marke">Ear We Go</a>
+    <nav aria-label="Ear We Go">
+      <a href="/earwego">Characters</a>
+      <a href="/earwego/situations/">Situations</a>
+    </nav>
+  </div>
+</header>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Ear We Go</h1>
 
 <article class="ewg-seite" data-ewg="hub" data-titel="" hidden>
 <div class="character-hero" style="--sto-color:#fff;">
@@ -856,6 +878,17 @@
 </nav>
 </article>
 
+<footer class="ewg-fuss">
+  <div class="container ewg-fuss__innen">
+    <a href="/en/" class="ewg-fuss__von">
+      <span>A game by</span>
+      <img src="/logo-white.svg" alt="Jacob Noon" width="110" height="50">
+    </a>
+    <p>Ear We Go is the family edition of Schnabel trifft Ohr, a communication game by Jacob Noon, trainer, coach and mediator in Berlin.</p>
+    <p class="ewg-fuss__links"><a href="/en/">jacobnoon.com</a> · <a href="/en/imprint/">Imprint</a> · <a href="/en/privacy/">Privacy</a></p>
+  </div>
+</footer>
+
 <script>
   (function () {
     var teile = window.location.pathname.toLowerCase().split('/').filter(Boolean);
@@ -893,6 +926,5 @@
     mischen(); ziehen();
   })();
 </script>
-<script src="/components.js"></script>
 </body>
 </html>
