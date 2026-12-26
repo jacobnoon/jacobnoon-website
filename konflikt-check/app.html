@@ -103,6 +103,10 @@ body.embedded .wrap{padding:0 0 8px}
 .verdict{display:grid;gap:8px;padding:22px 24px;border-left:6px solid var(--gold);background:var(--gold-tint)}
 .verdict.bug{border-color:var(--orange);background:var(--orange-tint)}
 .verdict.schwel{border-color:var(--blue);background:var(--blue-tint)}
+.verdict.feat{border-color:var(--green);background:var(--green-tint)}
+.probe{border:2px solid var(--ink);padding:20px 22px;display:grid;gap:4px;background:var(--card)}
+.probe .q{margin-top:0}
+.move .w.brake{border-left:3px solid var(--gold);padding-left:10px;color:var(--ink)}
 .verdict h2{font-size:clamp(34px,6vw,48px)}
 .verdict p{max-width:62ch}
 .lesart{display:grid;gap:12px}
@@ -139,26 +143,29 @@ body.embedded .wrap{padding:0 0 8px}
 /* ===== PRINT (PDF) ===== */
 #printSheet{display:none}
 @media print{
-  @page{size:A4;margin:0}
+  @page{size:A4;margin:12mm 16mm 10mm}
   html,body{background:#fff!important;color:#111114!important}
   .wrap{display:none!important}
   #printSheet{display:block!important;font-family:"DM Sans",Arial,sans-serif;font-size:10.2pt;line-height:1.42;color:#111114}
   #printSheet *{box-sizing:border-box}
-  .pg{width:210mm;height:297mm;overflow:hidden;padding:12mm 16mm 10mm;page-break-after:always;display:flex;flex-direction:column}
+  .pg{min-height:272mm;page-break-after:always;display:flex;flex-direction:column}
   .pg:last-child{page-break-after:auto}
   .pg header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:4mm;border-bottom:2.2px solid #4CC265}
   .pg .kicker{font-family:Oswald;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:8.5pt;color:#6B6F76}
   .pg h1{font-family:Oswald;font-weight:700;font-size:24pt;line-height:1;margin:1.5mm 0 0;text-transform:uppercase;letter-spacing:.01em}
   .pg header img{height:11mm;width:auto}
-  .pg main{flex:1;padding-top:4mm;min-height:0}
-  .pg footer{border-top:2.2px solid #4CC265;padding-top:2.5mm;font-size:7.6pt;color:#6B6F76;display:flex;justify-content:space-between;gap:8mm}
+  .pg main{flex:1 0 auto;padding-top:4mm}
+  .pblock li,.say li,.hypo,.pframe,.gegen,.pgloss p,.prw,.pv{break-inside:avoid}
+  .pg h2,.pg h3{break-after:avoid}
+  .pg footer{border-top:2.2px solid #4CC265;margin-top:4mm;padding-top:2.5mm;font-size:7.6pt;color:#6B6F76;display:flex;justify-content:space-between;gap:8mm}
   .pg h2{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:13pt;letter-spacing:.03em;margin:0 0 2mm;color:#111114}
   .pg h2 span{color:#4CC265}
   .pg h3{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:9.5pt;letter-spacing:.1em;color:#6B6F76;margin:0 0 1.5mm}
   .pg p{margin:0 0 2.2mm}
   .pv{display:flex;gap:6mm;align-items:center;margin-bottom:5mm}
   .pv .tag{font-family:Oswald;font-weight:700;font-size:30pt;line-height:1;text-transform:uppercase;color:#D9552B}
-  .pv .tag.schwel{color:#3B82C4}.pv .tag.feature{color:#2E9A48}
+  .pv .tag.schwel{color:#3B82C4}.pv .tag.feature{color:#2E9A48}.pv .tag.neutral{color:#111114}
+  .pcost ol{font-size:9.6pt}.pcost li{margin-bottom:1mm}
   .pv .count{font-size:10.5pt;max-width:120mm}
   .pprof{margin:2.5mm 0 4mm;border:1px solid #E3E5E8;border-radius:3px;padding:3mm 4mm}
   .prw{display:grid;grid-template-columns:30mm 26mm 1fr 26mm 30mm;align-items:center;font-size:8.6pt;padding:1.1mm 0;border-bottom:1px solid #F9FAFB}
@@ -191,7 +198,7 @@ body.embedded .wrap{padding:0 0 8px}
   .say li .why{display:block;padding-left:4mm;color:#6B6F76;font-size:8.4pt;margin-top:.6mm}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
   .pframe{background:#111114;color:#fff;padding:3mm 4mm;border-radius:3px;margin-bottom:4mm}
-  .pgloss{margin-top:2.5mm;border-top:1px solid #E3E5E8;padding-top:2mm;font-size:8.2pt;line-height:1.3}.pgloss h3{font-family:Oswald;font-size:9.5pt;letter-spacing:.08em;text-transform:uppercase;margin:0 0 1.5mm;color:#111114}.pgloss p{margin:0 0 .9mm}.pgloss b{font-family:Oswald;letter-spacing:.04em;color:#2E9B47}
+  .pgloss{margin-top:2.5mm;border-top:1px solid #E3E5E8;padding-top:3mm;font-size:9.4pt;line-height:1.4}.pgloss h3{font-family:Oswald;font-size:9.5pt;letter-spacing:.08em;text-transform:uppercase;margin:0 0 1.5mm;color:#111114}.pgloss p{margin:0 0 2mm}.pgloss b{font-family:Oswald;letter-spacing:.04em;color:#2E9B47}
   .pframe h3{color:#4CC265;margin-bottom:1mm}
   .pframe p{margin:0;font-size:9.4pt}
   .small{font-size:8.6pt;color:#6B6F76}
@@ -229,12 +236,12 @@ const DATA={
 de:{
   title:'Bug oder Feature?',
   crumb:'Konflikt-Check',
-  steps:{start:'Start',who:'Beteiligte',sache:'Sache',sozial:'Umgang',zeit:'Zeit',func:'Funktion',result:'Ergebnis'},
+  steps:{start:'Start',who:'Beteiligte',home:'Zuhause',sache:'Sache',sozial:'Umgang',zeit:'Zeit',func:'Funktion',result:'Ergebnis'},
   of:'von',
   back:'Zurück',next:'Weiter',toResult:'Zur Auswertung',restart:'Noch einmal',
   intro:{
     h:'Bug oder Feature?',
-    lead:'Nicht jeder Streit ist ein Problem. Manche arbeiten. Elf Fragen, ein paar Antippen, und du weißt, ob dieser hier festhängt, wo, und was du als Nächstes tun kannst.',
+    lead:'Nicht jeder Streit ist ein Problem. Manche arbeiten. Ein Dutzend Fragen, ein paar Antippen, und du siehst, wo dieser hier festhängt. Ob das ein Bug oder ein Feature ist, entscheidest du. Danach weißt du, was du als Nächstes tun kannst.',
     note:'Nichts verlässt deinen Browser. Keine Anmeldung, keine Speicherung. Am Ende gibt es eine Auswertung zum Kopieren oder als PDF.',
     roleQ:'Bevor wir loslegen: Wo stehst du in diesem Streit?',
     roles:[
@@ -253,6 +260,7 @@ de:{
     nextQ:'Mit wem sprichst du als Nächstes?',
     nextBoth:'Mit beiden',nextNone:'Weiß ich noch nicht'
   },
+  home:{dir:'Zuhause',q:'Wenn es kracht: Wo landest du von allein?',opts:['Ich werde scharf und drängend.','Ich werde nett und warte ab.','Mal so, mal so.']},
   bridges:{
     sache:'Erst die Sache: Worüber wird gestritten?',
     sozial:'Jetzt der Umgang: Wie wird gestritten?',
@@ -376,17 +384,32 @@ de:{
     les:['am ehesten {A}','am ehesten {B}','am ehesten eurer Beziehung selbst, die etwas zeigen will, was ihr beide nicht aussprechen würdet','am ehesten jemandem außerhalb von euch beiden. Dann endet er auch zwischen euch nicht, solange sich dort nichts ändert']},
   func2:{dir:'Was passt nicht mehr?',q:'Und wenn der Streit sprechen könnte: Was würde er sagen, das nicht mehr passt?',
     opts:['Wer entscheidet.','Wie nah oder wie getrennt wir sind.','Was wir voneinander erwarten dürfen.','Eine Regel oder Abmachung, die nicht mehr trägt.','Weiß ich nicht.'],
-    les:['die alte Verteilung, wer hier das Sagen hat','die Nähe oder der Abstand, den ihr bisher hattet','das, was ihr bisher voneinander erwarten durftet,','eine Abmachung, die früher getragen hat']},
+    les:['die alte Verteilung, wer hier das Sagen hat,','die Nähe oder der Abstand, den ihr bisher hattet','das, was ihr bisher voneinander erwarten durftet,','eine Abmachung, die früher getragen hat']},
   res:{
     h:'Die Auswertung',
-    verdict:{bug:'Bug.',schwel:'Schwelbrand.',schief:'Schieflage.',feature:'Feature.'},
-    vtext:{
-      bug:'Der Streit bewegt sich nicht mehr, er wiederholt sich. Hier lohnt meist Beruhigen.',
-      schwel:'Es ist still, aber nichts ist geklärt. Was hier meist fehlt, ist die Fähigkeit zu schüren.',
+    formH:'Der Befund',
+    form:{flaeche:'Flächenbrand.',schwel:'Schwelbrand.',schief:'Schieflage.',beweglich:'Beweglich.'},
+    ftext:{
+      flaeche:'Es wird an vielen Stellen zugleich geschürt, und nichts davon lässt nach.',
+      schwel:'Es ist still, aber an vielen Stellen wird fest beruhigt.',
       schief:'Die beiden stehen auf mehreren Achsen auf entgegengesetzten Polen. Wer sich bewegt, bewegt beide.',
       mixed:'Geschürt und beruhigt wird zugleich, nur nicht am selben Ort. Das ist typisch für Streit, der sich im Kreis dreht.',
-      feature:'Der Streit arbeitet noch. Er ist unbequem, aber er bringt etwas in Bewegung.'
+      beweglich:''
     },
+    formNote:'Das ist die Form des Streits, noch kein Urteil.',
+    probe:{dir:'Bug oder Feature?',
+      qLock:'Du hast gesagt: Der Streit zeigt, dass {f2} nicht mehr passt. Hilft das Feststecken, das zu ändern?',
+      qFree:'Nichts sitzt fest. Bringt der Streit, so wie er läuft, etwas in Bewegung?',
+      optsLock:['Ja. Genau diese Härte braucht es gerade.','Nein. Er dreht sich im Kreis.','Weiß ich nicht.'],
+      optsFree:['Ja. Er arbeitet.','Nein. Es wird geredet, aber es ändert sich nichts.','Weiß ich nicht.']},
+    verdictH:'Dein Urteil',
+    verdict:{bug:'Bug.',feature:'Feature.',offen:'Offen.'},
+    vd:{
+      feature:['Der Streit sitzt fest, und nach deinem Urteil ist das gerade richtig. Dann geht es nicht ums Lockern, sondern darum, es klar zu tun statt halb.','Der Streit arbeitet. Er ist unbequem, aber er bringt etwas in Bewegung.'],
+      bug:['Der Streit sitzt fest und kommt dabei nicht dorthin, wofür er da ist. Hier lohnt der Wechsel auf den anderen Pol.','Nichts sitzt fest, und trotzdem ändert sich nichts. Dann wird meist das Richtige zu zaghaft getan.'],
+      offen:['Ob das ein Bug oder ein Feature ist, lässt sich erst sagen, wenn klar ist, wofür der Streit da ist. Bis dahin: beobachten und die Kosten anschauen, nicht bewegen.','Ob das ein Bug oder ein Feature ist, lässt sich erst sagen, wenn klar ist, wofür der Streit da ist. Bis dahin: beobachten und die Kosten anschauen, nicht bewegen.']
+    },
+    vdOwn:'Das ist dein Urteil. Die andere Seite kann es anders sehen.',
     count:'{n} von neun Achsen {v} eingerastet, {d}.',
     countOne:'ist',countMany:'sind',
     dAllP:'alle auf Schüren',dAllM:'alle auf Beruhigen',dMix:'{p} auf Schüren, {m} auf Beruhigen',
@@ -406,6 +429,32 @@ de:{
     unused:'{n} Achsen kommen bei euch gar nicht vor. Das ist selbst ein Befund: Was nicht gestritten wird, wird auch nicht geklärt.',
     gegenH:'Gegenprobe',
     gegen:'Vielleicht ist der feste Pol richtig und wird nur zu zaghaft gefahren. Welche Bewegung bringt den Streit dahin, wofür er da ist?',
+    gegenYes:'Vielleicht hältst du für nötig, was nur vertraut ist. Was würde passieren, wenn du einen Tag lang das Gegenteil tust?',
+    homeH:'Dein Zuhause',
+    homeLine:{
+      PP:'Du streitest hier von zu Hause aus. Die Frage ist nicht, ob du scharf sein kannst, sondern ob du gerade die Wahl hast.',
+      MM:'Du streitest hier von zu Hause aus. Die Frage ist nicht, ob du nett sein kannst, sondern ob du gerade die Wahl hast.',
+      PM:'Du bist hier leiser als sonst. Was hält dich zurück?',
+      MP:'Du bist hier schärfer als sonst. Entweder geht es dir um viel, oder dich hat etwas getroffen.'
+    },
+    homeQ:{P:'Die Frage über allem: Muss ich hier scharf sein, oder kann ich wählen?',M:'Die Frage über allem: Muss ich hier nett sein, oder kann ich wählen?'},
+    verhaktH:'Verhakt',
+    verhakt:{
+      P:'Ihr seid in der Sache über Kreuz und behandelt euch deshalb als Gegner. Das eine folgt nicht aus dem anderen. Man kann hart widersprechen und den anderen trotzdem schätzen.',
+      M:'Ihr versteht euch, und deshalb widerspricht niemand in der Sache. Auch das hängt nicht zusammen. Man darf anderer Meinung sein, ohne die Beziehung zu riskieren.'
+    },
+    movesHv:{switch:'Deine nächsten Züge: wechseln',clear:'Deine nächsten Züge: klarer werden',look:'Dein nächster Zug: hinschauen'},
+    lookH:'Dein Beobachtungsauftrag',
+    lookHypo:'Beobachte eine Woche lang, was nach jedem Streit anders ist als vorher. Wenn sich nichts ändert, wiederholt er sich nur. Wenn sich etwas verschiebt, arbeitet er.',
+    lookNone:'Dein erster Zug steht oben: eine Woche beobachten, wann der Streit aufflammt und wer dabei ist. Bis du eine Hypothese hast, bewegst du nichts.',
+    frame1U:'Beweg noch nichts. Solange offen ist, wofür der Streit da ist, kann jeder Zug helfen oder schaden. Erst hinschauen, dann die Kosten ansehen.',
+    brake:'Bevor du schürst: Weißt du, was du hier als erwachsener Mensch willst? Wenn in dir gerade ein „muss“ oder „darf nicht“ tobt, erst runterkommen, dann fordern.',
+    askDecouple:'Welche Art von Beziehung wollt ihr auf jeden Fall behalten, egal wie das hier ausgeht?',
+    askDecoupleWhy:'Entkoppeln: was bleibt, auch wenn der Streit bleibt.',
+    costH:'Was kostet das Feststecken?',costHFree:'Was kostet es, so weiterzumachen?',
+    costP:['Was ist in einem halben Jahr teurer geworden, wenn ihr so weiterstreitet?','Was kostet es dich, wenn du dich mit Druck durchsetzt? Und wer zahlt mit?','Was geht nur, wenn ihr es jetzt klärt, und später nicht mehr?'],
+    costM:['Was ist in einem halben Jahr teurer geworden, wenn ihr weiter drumherum geht?','Was kostet es dich, wenn du wieder nachgibst? Wo landet der Ärger dann?','Was geht nur, wenn ihr es jetzt klärt, und später nicht mehr?'],
+    costHope:'Streit hängt oft fest, weil alle noch hoffen, ohne Verlust herauszukommen. Wer zahlt hier als Erster etwas?',
     profH:'Das Profil',
     dims:{sache:'Sache',sozial:'Umgang',zeit:'Zeit'},
     st:{lock:'eingerastet',tend:'Tendenz',zero:'nicht im Spiel',both:'beide',mostly:'vor allem {n}',you:'vor allem du',otherSide:'vor allem die andere Seite'},
@@ -428,7 +477,9 @@ de:{
       ['FEED','Facts, Effect, Emotion, Direction. Vier Sätze in dieser Reihenfolge, ohne Unterbrechung: „Gestern waren wir um neun verabredet, du kamst um zehn nach. Wir haben als Gruppe gewartet. Mich hat das genervt. Ich will, dass du pünktlich bist. Bekommst du das hin?“'],
       ['EAT','Einfühlen, Akzeptieren, Transformieren. Die Antwort kommt: „Sorry, ich kriege mein Kind morgens nie rechtzeitig angezogen.“ Einfühlen: „Klingt, als wäre dein Morgen kaum planbar und ziemlich stressig.“ Akzeptieren: stehen lassen, ohne zuzustimmen, dass das die Verspätung rechtfertigt. Transformieren: „Was müsste morgens anders laufen, damit du es trotzdem schaffst?“'],
       ['Schüren und Beruhigen','Die zwei Richtungen, in die sich ein Streit bewegen lässt. Beide sind nötig, keine ist die gute. Die Kunst ist, wechseln zu können.'],
-      ['Eingerastet','Eine Seite steht fest auf einem Pol und kann nicht mehr wechseln. Der Befund ist das Feststehen, nicht der Pol.']
+      ['Eingerastet','Eine Seite steht fest auf einem Pol und kann nicht mehr wechseln. Der Befund ist das Feststehen, nicht der Pol.'],
+      ['Form','Wo ein Streit festsitzt und in welche Richtung. Flächenbrand: vieles sitzt auf Schüren fest. Schwelbrand: vieles sitzt auf Beruhigen fest. Schieflage: die Seiten stehen auf entgegengesetzten Polen.',1],
+      ['Bug oder Feature','Das entscheidest du. Die App sieht nur die Form des Streits. Ob das Feststecken hilft oder schadet, hängt davon ab, wofür der Streit da ist.']
     ],
     sayFrame:'{other} weiß, dass wir reden, und ich erzähle hinterher, worüber.',
     sayEat:'Ich merke, dass dich {thema} nicht loslässt. Und dass du dich damit allein fühlst.',
@@ -439,31 +490,31 @@ de:{
     sayNeedWhy:'Macht die Erwartung der anderen Seite zu ihrer Bitte, nicht zu deinem Auftrag.',
     whyFrame:'Transparenz nimmt die Koalition, ohne abzuweisen.',
     exportH:'Mitnehmen',
-    exportNote:'Zwei Seiten als PDF: die Diagnose und deine nächsten Züge. Oder als Text zum Einfügen. Nichts wird gesendet oder gespeichert.',
+    exportNote:'Als PDF: der Befund, dein Urteil und deine nächsten Züge. Oder als Text zum Einfügen. Nichts wird gesendet oder gespeichert.',
     copy:'Text kopieren',pdf:'Als PDF speichern',copied:'Kopiert. Du kannst es jetzt einfügen.',copyFail:'Kopieren ging nicht automatisch. Der Text ist markiert, kopier ihn mit Strg+C bzw. Cmd+C.',
     coachH:'Hilft das nicht weiter?',
     coach:'Manche Streits brauchen eine dritte Person im Raum. Ein Erstgespräch klärt, ob das hier so einer ist.',
     coachBtn:'Zum Coaching',coachUrl:'https://jacobnoon.com/coaching/',
-    p1H:'Was ist das für ein Streit?',p2H:'Was jetzt?',
+    p1H:'Was ist das für ein Streit?',p2H:'Was jetzt?',p3H:'Zum Nachlesen',pKick3:'Konflikt-Check · Kosten und Werkzeuge · {date}',
     pKick1:'Konflikt-Check · Auswertung · {date}',pKick2:'Konflikt-Check · Nächste Züge{to}',pTo:' · Gespräch mit {n}',
     pRole:['Beschrieben aus deiner Sicht: mittendrin.','Beschrieben aus deiner Sicht: daneben, aber betroffen.','Beschrieben aus deiner Sicht: von außen.'],
     pNext:'Nächstes Gespräch: mit {n}.',
-    pFoot1:'Grundlage: Klaus Eidenschink, „Die Kunst des Konflikts" (Carl-Auer). Neun Leitunterscheidungen, 18 Regulationskompetenzen.',
+    pFoot1:'Grundlage: Klaus Eidenschink, „Die Kunst des Konflikts", und Eidenschink, Egger, Rieder, „Die Praxis des Konflikts" (Carl-Auer). Neun Leitunterscheidungen, 18 Regulationskompetenzen.',
     pFoot2:'FEED: Facts, Effect, Emotion, Direction. EAT: Einfühlen, Akzeptieren, Transformieren. FEED. EAT. REPEAT.',
     pSite:'jacobnoon.com/konflikt-check',
     pCoach:'Hilft das nicht weiter? jacobnoon.com/coaching'
   },
-  foot:'Grundlage: Klaus Eidenschink, „Die Kunst des Konflikts. Konflikte schüren und beruhigen lernen" (Carl-Auer). Die neun Leitunterscheidungen und die 18 Regulationskompetenzen sind seine, Auswahl und Formulierungen von Jacob Noon. Eine Einschätzung, keine Diagnose.'
+  foot:'Grundlage: Klaus Eidenschink, „Die Kunst des Konflikts", und Eidenschink, Egger, Rieder, „Die Praxis des Konflikts" (beide Carl-Auer). Die neun Leitunterscheidungen und die 18 Regulationskompetenzen sind von dort, Auswahl und Formulierungen von Jacob Noon. Eine Einschätzung, keine Diagnose.'
 },
 en:{
   title:'Bug or Feature?',
   crumb:'Conflict Check',
-  steps:{start:'Start',who:'Who',sache:'Matter',sozial:'Manner',zeit:'Time',func:'Function',result:'Result'},
+  steps:{start:'Start',who:'Who',home:'Home turf',sache:'Matter',sozial:'Manner',zeit:'Time',func:'Function',result:'Result'},
   of:'of',
   back:'Back',next:'Next',toResult:'See the result',restart:'Start again',
   intro:{
     h:'Bug or Feature?',
-    lead:'Not every conflict is a problem. Some are doing their job. Eleven questions, a few taps, and you will know whether this one is stuck, where, and what you can do next.',
+    lead:'Not every conflict is a problem. Some are doing their job. A dozen questions, a few taps, and you will see where this one is stuck. Whether that is a bug or a feature is your call. Then you will know what you can do next.',
     note:'Nothing leaves your browser. No sign-up, nothing stored. At the end you get a write-up to copy or save as a PDF.',
     roleQ:'Before we start: where do you stand in this conflict?',
     roles:[
@@ -482,6 +533,7 @@ en:{
     nextQ:'Who will you talk to next?',
     nextBoth:'Both',nextNone:'Not sure yet'
   },
+  home:{dir:'Home turf',q:'When things blow up: where do you end up by default?',opts:['I get sharp and pushy.','I get nice and wait it out.','Sometimes one, sometimes the other.']},
   bridges:{
     sache:'First the matter: what is the conflict about?',
     sozial:'Now the manner: how is it being fought?',
@@ -608,14 +660,29 @@ en:{
     les:['the old arrangement of who has the say here','the closeness or distance you have had so far','what you have been allowed to expect of each other','an agreement that used to hold']},
   res:{
     h:'The result',
-    verdict:{bug:'Bug.',schwel:'Smouldering.',schief:'Lopsided.',feature:'Feature.'},
-    vtext:{
-      bug:'The conflict is no longer moving, it is repeating. Calming things down usually pays off here.',
-      schwel:'It is quiet, but nothing is settled. What is usually missing here is the ability to stir things up.',
+    formH:'The finding',
+    form:{flaeche:'Wildfire.',schwel:'Smouldering.',schief:'Lopsided.',beweglich:'Fluid.'},
+    ftext:{
+      flaeche:'Things are being stirred up in many places at once, and none of it lets up.',
+      schwel:'It is quiet, but in many places things are firmly calmed down.',
       schief:'The two stand on opposite poles on several axes. Whoever moves, moves both.',
       mixed:'Stirring up and calming down happen at the same time, just not in the same place. That is typical of a conflict going round in circles.',
-      feature:'The conflict is still working. It is uncomfortable, but it is moving something.'
+      beweglich:''
     },
+    formNote:'This is the form of the conflict, not yet a verdict.',
+    probe:{dir:'Bug or feature?',
+      qLock:'You said: the conflict shows that {f2} no longer fits. Is being stuck helping to change that?',
+      qFree:'Nothing is stuck. Is the conflict, the way it is going, moving anything?',
+      optsLock:['Yes. This firmness is exactly what it takes right now.','No. It is going round in circles.','I don\'t know.'],
+      optsFree:['Yes. It is working.','No. There is talk, but nothing changes.','I don\'t know.']},
+    verdictH:'Your verdict',
+    verdict:{bug:'Bug.',feature:'Feature.',offen:'Open.'},
+    vd:{
+      feature:['The conflict is stuck, and by your verdict that is right for now. Then the point is not to loosen it but to do it clearly rather than by halves.','The conflict is working. It is uncomfortable, but it is moving something.'],
+      bug:['The conflict is stuck and is not getting to where it is meant to go. Switching to the other pole pays off here.','Nothing is stuck, and still nothing changes. Then the right thing is usually being done too timidly.'],
+      offen:['Whether this is a bug or a feature can only be said once it is clear what the conflict is for. Until then: observe and look at the costs, do not move anything.','Whether this is a bug or a feature can only be said once it is clear what the conflict is for. Until then: observe and look at the costs, do not move anything.']
+    },
+    vdOwn:'This is your verdict. The other side may see it differently.',
     count:'{n} of nine axes {v} locked, {d}.',
     countOne:'is',countMany:'are',
     dAllP:'all on stirring up',dAllM:'all on calming down',dMix:'{p} on stirring up, {m} on calming down',
@@ -635,6 +702,32 @@ en:{
     unused:'{n} axes do not come up for you at all. That is a finding in itself: what is not fought over does not get settled either.',
     gegenH:'Counter-check',
     gegen:'Perhaps the locked pole is the right one and is just being pursued half-heartedly. Which move takes the conflict to where it is meant to go?',
+    gegenYes:'Perhaps what you take to be necessary is merely familiar. What would happen if you did the opposite for a day?',
+    homeH:'Your home turf',
+    homeLine:{
+      PP:'You are fighting from home turf here. The question is not whether you can be sharp, but whether you have a choice right now.',
+      MM:'You are fighting from home turf here. The question is not whether you can be nice, but whether you have a choice right now.',
+      PM:'You are quieter here than usual. What is holding you back?',
+      MP:'You are sharper here than usual. Either a lot is at stake for you, or something has hit home.'
+    },
+    homeQ:{P:'The question above all others: do I have to be sharp here, or can I choose?',M:'The question above all others: do I have to be nice here, or can I choose?'},
+    verhaktH:'Entangled',
+    verhakt:{
+      P:'You are at odds on the matter and therefore treat each other as opponents. The one does not follow from the other. You can contradict someone firmly and still respect them.',
+      M:'You get on, and therefore nobody contradicts on the matter. That does not follow either. You are allowed to disagree without putting the relationship at risk.'
+    },
+    movesHv:{switch:'Your next moves: switch',clear:'Your next moves: get clearer',look:'Your next move: take a look'},
+    lookH:'Your observation task',
+    lookHypo:'For a week, notice what is different after each clash compared with before. If nothing changes, it is only repeating. If something shifts, it is working.',
+    lookNone:'Your first move is above: for a week, notice when the conflict flares and who is present. Until you have a hypothesis, do not move anything.',
+    frame1U:'Do not move anything yet. As long as it is open what the conflict is for, any move can help or harm. Look first, then look at the costs.',
+    brake:'Before you stir things up: do you know what you, as an adult, want here? If a "must" or a "must not" is raging inside you right now, calm down first, then make your demand.',
+    askDecouple:'What kind of relationship do you want to keep in any case, however this turns out?',
+    askDecoupleWhy:'Decoupling: what stays, even if the conflict stays.',
+    costH:'What does being stuck cost?',costHFree:'What does carrying on like this cost?',
+    costP:['What will have become more expensive in six months if you keep fighting like this?','What does it cost you to get your way by pressure? And who pays along with you?','What is only possible if you settle it now, and no longer later?'],
+    costM:['What will have become more expensive in six months if you keep stepping around it?','What does it cost you to give in again? Where does the anger go then?','What is only possible if you settle it now, and no longer later?'],
+    costHope:'Conflicts often stay stuck because everyone still hopes to get out without a loss. Who here pays something first?',
     profH:'The profile',
     dims:{sache:'Matter',sozial:'Manner',zeit:'Time'},
     st:{lock:'locked',tend:'tendency',zero:'not in play',both:'both',mostly:'mainly {n}',you:'mainly you',otherSide:'mainly the other side'},
@@ -657,7 +750,9 @@ en:{
       ['FEED','Facts, Effect, Emotion, Direction. Four sentences in this order, without interruption: "Yesterday we agreed on nine, you arrived at ten past. The whole group waited. That annoyed me. I want you to be on time. Can you manage that?"'],
       ['EAT','Empathise, Accept, Transform. The answer comes: "Sorry, I never get my kid dressed in time in the morning." Empathise: "Sounds like your mornings are barely plannable and pretty stressful." Accept: let it stand, without agreeing that it justifies being late. Transform: "What would have to change in the morning for you to make it anyway?"'],
       ['Stirring up and calming down','The two directions a conflict can be moved in. Both are needed, neither is the good one. The skill is being able to switch.'],
-      ['Locked','One side stands fixed on a pole and can no longer switch. The finding is the fixedness, not the pole.']
+      ['Locked','One side stands fixed on a pole and can no longer switch. The finding is the fixedness, not the pole.'],
+      ['Form','Where a conflict is stuck and in which direction. Wildfire: much is locked on stirring up. Smouldering: much is locked on calming down. Lopsided: the sides stand on opposite poles.',1],
+      ['Bug or feature','That is your call. The app only sees the form of the conflict. Whether being stuck helps or harms depends on what the conflict is for.']
     ],
     sayFrame:'{other} knows we are talking, and I will tell them afterwards what about.',
     sayEat:'I can see that {thema} will not let you go. And that you feel alone with it.',
@@ -668,28 +763,28 @@ en:{
     sayNeedWhy:'Turns the other side\'s expectation into their request, not your assignment.',
     whyFrame:'Transparency removes the coalition without rejecting anyone.',
     exportH:'Take it with you',
-    exportNote:'Two pages as a PDF: the diagnosis and your next moves. Or as text to paste. Nothing is sent or stored.',
+    exportNote:'As a PDF: the finding, your verdict and your next moves. Or as text to paste. Nothing is sent or stored.',
     copy:'Copy text',pdf:'Save as PDF',copied:'Copied. You can paste it now.',copyFail:"Couldn't copy automatically. The text is selected, copy it with Ctrl+C or Cmd+C.",
     coachH:'Not getting you further?',
     coach:'Some conflicts need a third person in the room. A first conversation clears up whether this is one of them.',
     coachBtn:'Coaching',coachUrl:'https://jacobnoon.com/en/coaching/',
-    p1H:'What kind of conflict is this?',p2H:'What now?',
+    p1H:'What kind of conflict is this?',p2H:'What now?',p3H:'For reference',pKick3:'Conflict Check · Costs and tools · {date}',
     pKick1:'Conflict Check · Result · {date}',pKick2:'Conflict Check · Next moves{to}',pTo:' · talking to {n}',
     pRole:['Described from your view: in the middle of it.','Described from your view: on the sidelines, but affected.','Described from your view: from outside.'],
     pNext:'Next conversation: with {n}.',
-    pFoot1:'Based on Klaus Eidenschink, "Die Kunst des Konflikts" (Carl-Auer, German). Nine guiding distinctions, 18 regulation competences.',
+    pFoot1:'Based on Klaus Eidenschink, "Die Kunst des Konflikts", and Eidenschink, Egger, Rieder, "Die Praxis des Konflikts" (Carl-Auer, German). Nine guiding distinctions, 18 regulation competences.',
     pFoot2:'FEED: Facts, Effect, Emotion, Direction. EAT: Empathise, Accept, Transform. FEED. EAT. REPEAT.',
     pSite:'jacobnoon.com/en/conflict-check',
     pCoach:'Not getting you further? jacobnoon.com/en/coaching'
   },
-  foot:'Based on Klaus Eidenschink, "Die Kunst des Konflikts. Konflikte schüren und beruhigen lernen" (Carl-Auer, German only). The nine guiding distinctions and the 18 regulation competences are his; selection and wording by Jacob Noon. An assessment, not a diagnosis.'
+  foot:'Based on Klaus Eidenschink, "Die Kunst des Konflikts", and Eidenschink, Egger, Rieder, "Die Praxis des Konflikts" (both Carl-Auer, German only). The nine guiding distinctions and the 18 regulation competences come from there; selection and wording by Jacob Noon. An assessment, not a diagnosis.'
 }
 };
 const T=DATA[L], U=T.res;
 document.title=T.title;
 
 /* ===== state ===== */
-const S={role:null,A:'',B:'',topic:'',next:null,v:Array(9).fill(null),who:Array(9).fill(null),other:Array(9).fill(null),f1:null,f2:null};
+const S={role:null,A:'',B:'',topic:'',next:null,v:Array(9).fill(null),who:Array(9).fill(null),other:Array(9).fill(null),f1:null,f2:null,home:null,probe:null,probeAuto:false};
 let step=0;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const NUM={de:['null','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun'],en:['none','one','two','three','four','five','six','seven','eight','nine']};const numl=n=>NUM[L][n]||String(n);const numw=n=>{const w=numl(n);return w.charAt(0).toUpperCase()+w.slice(1)};
@@ -701,26 +796,31 @@ const topic=()=>S.topic.trim()||(L==='de'?'das Thema':'the matter');
 const ctx=()=>({A:nameA(),B:nameB(),thema:topic()});
 const QQ=t=>L==='de'?'„'+t+'“':'“'+t+'”';
 
-/* steps: 0 role, 1 who, 2..10 axes, 11 f1, 12 f2, 13 result */
-const NSTEPS=14;
+/* steps: 0 role, 1 who, 2 home (role 0 only), 3..11 axes, 12 f1, 13 f2, 14 result */
+const NSTEPS=15;
 function stepMeta(n){
+  const off=S.role===0?1:0, tot=11+off;
   if(n===0)return[T.steps.start,''];
   if(n===1)return[T.steps.who,''];
-  if(n>=2&&n<=10){const a=T.axes[n-2];return[T.steps[a.dim],`${n-1} ${T.of} 11`]}
-  if(n===11||n===12)return[T.steps.func,`${n-1} ${T.of} 11`];
+  if(n===2)return[T.steps.home,`1 ${T.of} ${tot}`];
+  if(n>=3&&n<=11){const a=T.axes[n-3];return[T.steps[a.dim],`${n-2+off} ${T.of} ${tot}`]}
+  if(n===12||n===13)return[T.steps.func,`${n-2+off} ${T.of} ${tot}`];
   return[T.steps.result,''];
 }
 function show(n){
-  step=Math.max(0,Math.min(NSTEPS-1,n));
+  n=Math.max(0,Math.min(NSTEPS-1,n));
+  if(n===2&&S.role!==0)n=n>step?3:1;
+  step=n;
   const sc=$('#screen');sc.innerHTML='';
   const [nm,num]=stepMeta(step);$('#stepname').textContent=nm;$('#stepnum').textContent=num;
   $('#bar').style.width=(step/(NSTEPS-1)*100)+'%';
   $('#crumb').textContent=T.crumb;
   if(step===0)renderStart(sc);
   else if(step===1)renderWho(sc);
-  else if(step<=10)renderAxis(sc,step-2);
-  else if(step===11)renderFunc(sc,1);
-  else if(step===12)renderFunc(sc,2);
+  else if(step===2)renderHome(sc);
+  else if(step<=11)renderAxis(sc,step-3);
+  else if(step===12)renderFunc(sc,1);
+  else if(step===13)renderFunc(sc,2);
   else renderResult(sc);
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -764,6 +864,12 @@ function renderWho(sc){
   $$('#screen input').forEach(i=>i.addEventListener('input',upd));
   if(S.role===1)drawNext();
   nav(sc,ok());
+}
+function renderHome(sc){
+  const H=T.home, vals=['P','M','none'];
+  sc.innerHTML=`<div><p class="q-dir">${H.dir}</p><p class="q">${H.q}</p><div class="chips" id="chips">${H.opts.map((o,j)=>`<button class="chip${S.home===vals[j]?' sel':''}" type="button" data-j="${j}">${o}</button>`).join('')}</div></div>`;
+  $$('#chips .chip').forEach(b=>b.onclick=()=>{S.home=vals[+b.dataset.j];$$('#chips .chip').forEach(x=>x.classList.toggle('sel',x===b));setNext(true)});
+  nav(sc,S.home!==null);
 }
 function renderAxis(sc,i){
   const a=T.axes[i], obs=S.role!==0;
@@ -814,9 +920,9 @@ function evaluate(){
   const nP=locked.filter(i=>S.v[i]>0).length, nM=locked.length-nP;
   const nZero=S.v.filter(v=>v===0).length;
   const isOpp=i=>typeof S.other[i]==='number'&&S.other[i]!==0&&Math.sign(S.other[i])!==Math.sign(S.v[i]);const answered=[];S.v.forEach((v,i)=>{if(v)answered.push(i)});const nOpp=answered.filter(isOpp).length;
-  let verdict='feature';
-  if(locked.length>=3){verdict=nM>nP?'schwel':'bug'}
-  else if(nOpp>=3)verdict='schief';
+  let form='beweglich';
+  if(locked.length>=3){form=nM>nP?'schwel':'flaeche'}
+  else if(nOpp>=3)form='schief';
   // ranking: both first, then dimension rank, then index
   const rank=i=>(S.who[i]==='both'||S.who[i]===null?2:1)*10+DIMRANK[T.axes[i].dim];
   const sorted=locked.slice().sort((a,b)=>rank(b)-rank(a)||b-a);
@@ -836,20 +942,31 @@ function evaluate(){
   const oppAx=answered.filter(isOpp).map(i=>T.axes[i].name);
   const joinAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(L==='de'?' und ':' and ')+a[a.length-1];
   const opp=oppAx.length?[fill(oppAx.length>1?(S.role===0?U.oppManySelf:U.oppMany):(S.role===0?U.oppSelf:U.opp),{ax:joinAnd(oppAx),A:c.A,B:c.B})]:[];
-  let vtext=U.vtext[verdict];
-  if(verdict==='schief'){vtext=opp[0];opp.length=0}
-  else if(locked.length>=3&&nP>0&&nM>0)vtext+=' '+U.vtext.mixed;
+  let ftext=U.ftext[form]||'';
+  if(form==='schief'){ftext=opp[0];opp.length=0}
+  else if(locked.length>=3&&nP>0&&nM>0)ftext+=' '+U.ftext.mixed;
+  const hasHypo=!!hypo, probe=S.probe;
+  const verdict=probe==='yes'?'feature':probe==='no'?'bug':probe==='unknown'?'offen':null;
+  const vtext=verdict?U.vd[verdict][locked.length?0:1]:'';
   // moves: who do we address
   let addressee=null; // name of the person the obs questions are for
   if(S.role===1){addressee=S.next===0?c.A:S.next===1?c.B:null}
   // sentences / questions / reflections from top axes (up to 3)
-  const trio=sorted.slice(0,3);
-  const T3=i=>({ax:T.axes[i],P:S.v[i]>0});
+  // what to work on: locked axes first, otherwise the strongest tendencies
+  const tend=[];S.v.forEach((v,i)=>{if(Math.abs(v)===1)tend.push(i)});
+  const verhakt=(S.v[3]===2&&[0,1,2].some(i=>S.v[i]===2))?'P':(S.v[3]===-2&&[0,1,2].some(i=>S.v[i]===-2))?'M':null;
+  let pool=locked.length?sorted.slice():tend.slice().sort((a,b)=>rank(b)-rank(a)||b-a);
+  if(verhakt)pool=[3].concat(pool.filter(i=>i!==3));
+  const trio=pool.slice(0,3);
+  // the user's verdict decides the direction: no = switch poles, yes = get clearer on the same pole
+  const flip=probe==='yes'||(probe==='no'&&!locked.length);
+  const mode=probe==='unknown'?'look':flip?'clear':'switch';
+  const T3=i=>({ax:T.axes[i],P:(S.v[i]>0)!==flip});
   // role 0: if the described pole is the other side's, my own moves follow my own pole
-  const own=i=>{const o=S.other[i];const mine=(S.role===0&&S.who[i]==='B'&&Math.abs(o)===2)?o:S.v[i];return{ax:T.axes[i],P:mine>0}};
+  const own=i=>{const o=S.other[i];const mine=(S.role===0&&S.who[i]==='B'&&Math.abs(o)===2)?o:S.v[i];return{ax:T.axes[i],P:(mine>0)!==flip}};
   const say=[],ask=[],refl=[];
   if(S.role===0){
-    trio.forEach(i=>{const {ax,P}=own(i);say.push({t:fill(P?ax.partyP:ax.partyM,c),w:ax.name+' · '+(P?ax.whyP:ax.whyM)})});
+    if(mode!=='look')trio.forEach(i=>{const {ax,P}=own(i);say.push({t:fill(P?ax.partyP:ax.partyM,c),w:ax.name+' · '+(P?ax.whyP:ax.whyM)})});
     trio.forEach(i=>{const {ax,P}=T3(i);ask.push({t:fill(P?ax.obsP:ax.obsM,c),w:ax.name})});
   }else{
     const other=S.role===1&&S.next===0?c.B:S.role===1&&S.next===1?c.A:null;
@@ -860,71 +977,122 @@ function evaluate(){
     trio.forEach(i=>{const {ax,P}=T3(i);ask.push({t:fill(P?ax.obsP:ax.obsM,c),w:ax.name})});
     if(ask.length<3)ask.push({t:U.sayNeed,w:U.sayNeedWhy});
   }
+  if(S.f1===2||S.f1===3)ask.unshift({t:U.askDecouple,w:U.askDecoupleWhy});
   trio.forEach(i=>{const {ax,P}=(S.role===0?own(i):T3(i));refl.push({t:P?ax.reflP:ax.reflM,w:ax.name})});
-  return{c,locked,nP,nM,nZero,nOpp,verdict,vtext,sorted,top,line,sideTag,count,hypo,f2txt,opp,addressee,say,ask,refl};
+  // brake: at least one of my moves stirs things up
+  const brake=S.role===0&&say.length>0&&trio.some(i=>!own(i).P);
+  const dirP=trio.filter(i=>own(i).P).length*2>=trio.length;
+  // costs
+  const tP=tend.filter(i=>S.v[i]>0).length;
+  const costSet=(locked.length?nP>=nM:tP>=tend.length-tP)?U.costP:U.costM;
+  const nCost=probe==='unknown'?3:probe==='yes'?2:(probe==='no'&&locked.length>=5?3:0);
+  const costs=costSet.slice(0,nCost), costHope=probe==='no'&&locked.length>=5;
+  // home turf (role 0 only): compare with my own locked poles
+  let homeLine=null;
+  if(S.role===0&&(S.home==='P'||S.home==='M')&&locked.length){
+    let oP=0,oM=0;
+    locked.forEach(i=>{const m=S.who[i]==='B'?(typeof S.other[i]==='number'?S.other[i]:0):S.v[i];if(m>0)oP++;else if(m<0)oM++});
+    if(oP!==oM)homeLine=U.homeLine[S.home+(oP>oM?'P':'M')];
+  }
+  const homeQ=(S.role===0&&(S.home==='P'||S.home==='M'))?U.homeQ[S.home]:null;
+  const look=hasHypo?U.lookHypo:U.lookNone;
+  const gegen=probe==='yes'?U.gegenYes:U.gegen;
+  return{c,locked,nP,nM,nZero,nOpp,form,ftext,verdict,vtext,hasHypo,mode,sorted,top,line,sideTag,count,hypo,f2txt,opp,addressee,say,ask,refl,trio,brake,dirP,costs,costHope,homeLine,homeQ,verhakt,look,gegen};
 }
 
+function frameText(E){
+  const c=E.c;
+  if(S.role===1)return fill(U.frame2,{other:(S.next===0?c.B:S.next===1?c.A:(L==='de'?'Die andere Seite':'The other side'))});
+  if(S.role===2)return U.frame3;
+  return E.mode==='look'?U.frame1U:(E.dirP?U.frame1P:U.frame1M);
+}
+function profState(E,a,i){
+  const v=S.v[i];
+  if(Math.abs(v)===2)return[(v>0?a.poleA:a.poleB)+' · '+U.st.lock+(E.sideTag(i)?', '+E.sideTag(i):''),'lock'];
+  if(v===0)return[U.st.zero,''];
+  return[(v>0?a.poleA:a.poleB)+' · '+U.st.tend+(E.sideTag(i)?', '+E.sideTag(i):''),''];
+}
 function renderResult(sc){
+  const hasHypo=S.f1!==null&&S.f1<4&&S.f2!==null&&S.f2<4;
+  if(!hasHypo){S.probe='unknown';S.probeAuto=true}
+  else if(S.probeAuto){S.probe=null;S.probeAuto=false}
   const E=evaluate(), c=E.c;
   let h=`<div class="stack">`;
-  // verdict
-  h+=`<div class="verdict ${E.verdict==='bug'?'bug':E.verdict==='schwel'||E.verdict==='schief'?'schwel':''}"><p class="eyebrow">${U.h}</p><h2>${U.verdict[E.verdict]}</h2><p><b>${esc(E.count)}</b> ${E.vtext}${S.topic.trim()?' '+esc(fill(U.aboutTopic,c)):''}</p></div>`;
-  // lesart
-  if(E.top.length){h+=`<div class="lesart"><h3>${U.lesH}</h3>${E.top.map(i=>`<p><b>${T.axes[i].name}</b>${esc(E.line(i))}${E.sideTag(i)?` <span class="muted" style="font-size:13px">(${esc(E.sideTag(i))})</span>`:''}</p>`).join('')}</div>`}
-  // hypothesis
+  // stage 1: the finding (form, no verdict)
+  const fcls=E.form==='flaeche'?'bug':E.form==='beweglich'?'':'schwel';
+  h+=`<div class="verdict ${fcls}"><p class="eyebrow">${U.formH}</p><h2>${U.form[E.form]}</h2><p><b>${esc(E.count)}</b> ${esc(E.ftext)}${S.topic.trim()?' '+esc(fill(U.aboutTopic,c)):''}</p><p class="muted" style="font-size:13.5px">${U.formNote}</p></div>`;
+  if(E.top.length||E.homeLine){h+=`<div class="lesart"><h3>${U.lesH}</h3>${E.top.map(i=>`<p><b>${T.axes[i].name}</b>${esc(E.line(i))}${E.sideTag(i)?` <span class="muted" style="font-size:13px">(${esc(E.sideTag(i))})</span>`:''}</p>`).join('')}${E.homeLine?`<p><b>${U.homeH}</b>${esc(E.homeLine)}</p>`:''}</div>`}
+  if(E.verhakt)h+=`<div class="callout"><p class="eyebrow">${U.verhaktH}</p><p>${esc(U.verhakt[E.verhakt])}</p></div>`;
   h+=`<div class="callout"><p class="eyebrow">${U.hypoH}</p><p>${esc(E.hypo||U.hypoNone)}</p></div>`;
   E.opp.forEach(o=>{h+=`<div class="callout"><p class="eyebrow">${U.oppH}</p><p>${esc(o)}</p></div>`});
   if(E.nZero>=4)h+=`<div class="callout"><p class="eyebrow">${U.unusedH}</p><p>${esc(fill(U.unused,{n:numw(E.nZero)}))}</p></div>`;
-  if(E.locked.length)h+=`<div class="callout gold"><p class="eyebrow">${U.gegenH}</p><p>${U.gegen}</p></div>`;
-  // frame
-  const frame=S.role===1?fill(U.frame2,{other:(S.next===0?c.B:S.next===1?c.A:(L==='de'?'Die andere Seite':'The other side'))}):S.role===2?U.frame3:(E.nP>=E.nM?U.frame1P:U.frame1M);
-  h+=`<div class="callout dark"><p class="eyebrow">${U.frameH}</p><p>${esc(frame)}</p></div>`;
-  // moves
-  h+=`<div><h3>${U.movesH}</h3><div class="moves" style="margin-top:12px">`;
-  const askH=E.addressee?fill(U.askHTo,{n:E.addressee}):(S.role===0?U.askHOther:U.askH);
-  h+=`<div class="move"><span class="n">${U.sayH}</span>${E.say.map(s=>`<p class="t">${QQ(esc(s.t))}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
-  h+=`<div class="move"><span class="n">${esc(askH)}</span>${E.ask.map(s=>`<p class="t">${esc(s.t)}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
-  if(E.refl.length)h+=`<div class="move"><span class="n">${U.reflH}</span><p class="w">${S.role===0?U.reflSubSelf:U.reflSub}</p>${E.refl.map(s=>`<p class="t">${esc(s.t)}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
-  h+=`</div></div>`;
   // profile
   h+=`<div><h3>${U.profH}</h3><div class="prof" style="margin-top:12px">`;
   let lastDim='';
   T.axes.forEach((a,i)=>{
     if(a.dim!==lastDim){h+=`<div class="dim">${U.dims[a.dim]}</div>`;lastDim=a.dim}
-    const v=S.v[i];let st,cls='';
-    if(Math.abs(v)===2){st=(v>0?a.poleA:a.poleB)+' · '+U.st.lock+(E.sideTag(i)?', '+E.sideTag(i):'');cls='lock'}
-    else if(v===0)st=U.st.zero;
-    else st=(v>0?a.poleA:a.poleB)+' · '+U.st.tend+(E.sideTag(i)?', '+E.sideTag(i):'');
+    const [st,cls]=profState(E,a,i);
     h+=`<div class="prow"><span class="ax">${a.name}</span><span class="st ${cls}">${esc(st)}</span></div>`;
   });
   h+=`</div></div>`;
-  // glossary
-  h+=`<div><h3>${U.glossH}</h3><div class="gloss">${U.gloss.map(g=>`<div class="gl"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')}</div></div>`;
-  // export
-  h+=`<div class="callout" style="background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--green)"><p class="eyebrow" style="color:var(--green-deep)">${U.exportH}</p><p>${U.exportNote}</p><div class="export-btns"><button class="btn primary" type="button" id="pdfBtn">${U.pdf}</button><button class="btn ghost" type="button" id="copyBtn">${U.copy}</button></div><p class="toast" id="copyMsg"></p><textarea class="ta" id="copyFallback" hidden></textarea></div>`;
-  h+=`<div class="callout gold"><p class="eyebrow">${U.coachH}</p><p>${U.coach}</p><div class="export-btns"><a class="btn" href="${U.coachUrl}" target="_blank" rel="noopener">${U.coachBtn}</a></div></div>`;
+  // the title question: bug or feature? The user decides.
+  if(hasHypo){
+    const P=U.probe, lock=E.locked.length>0, opts=lock?P.optsLock:P.optsFree, vals=['yes','no','unknown'];
+    h+=`<div class="probe" id="probe"><p class="q-dir">${P.dir}</p><p class="q">${esc(lock?fill(P.qLock,{f2:E.f2txt}):P.qFree)}</p><div class="chips" id="probeChips">${opts.map((o,j)=>`<button class="chip${S.probe===vals[j]?' sel':''}" type="button" data-p="${vals[j]}">${o}</button>`).join('')}</div></div>`;
+  }
+  h+=`<div id="stage2" class="stack"></div>`;
   h+=`<div class="nav"><button class="btn ghost" type="button" id="back">${T.back}</button><button class="btn ghost" type="button" id="restart">${T.restart}</button></div>`;
   h+=`</div>`;
   sc.innerHTML=h;
   $('#back').onclick=()=>show(step-1);
   $('#restart').onclick=()=>{location.href=location.pathname+(L==='en'?'?lang=en':'')};
-  $('#copyBtn').onclick=()=>copySum(E);
-  $('#pdfBtn').onclick=()=>printSum(E);
+  $$('#probeChips .chip').forEach(b=>b.onclick=()=>{S.probe=b.dataset.p;S.probeAuto=false;$$('#probeChips .chip').forEach(x=>x.classList.toggle('sel',x===b));drawStage2(true)});
+  if(S.probe)drawStage2(false);
+}
+/* stage 2: the user's verdict and what follows from it */
+function drawStage2(scroll){
+  const box=$('#stage2');if(!box)return;
+  const E=evaluate();if(!E.verdict){box.innerHTML='';return}
+  let h='';
+  const vcls=E.verdict==='bug'?'bug':E.verdict==='feature'?'feat':'';
+  h+=`<div class="verdict ${vcls}"><p class="eyebrow">${U.verdictH}</p><h2>${U.verdict[E.verdict]}</h2><p>${E.vtext}</p><p class="muted" style="font-size:13.5px">${U.vdOwn}</p></div>`;
+  if(E.locked.length&&E.mode!=='look')h+=`<div class="callout gold"><p class="eyebrow">${U.gegenH}</p><p>${E.gegen}</p></div>`;
+  h+=`<div class="callout dark"><p class="eyebrow">${U.frameH}</p><p>${esc(frameText(E))}</p></div>`;
+  h+=`<div><h3>${U.movesHv[E.mode]}</h3><div class="moves" style="margin-top:12px">`;
+  const askH=E.addressee?fill(U.askHTo,{n:E.addressee}):(S.role===0?U.askHOther:U.askH);
+  if(E.mode==='look')h+=`<div class="move"><span class="n">${U.lookH}</span><p class="t">${E.look}</p></div>`;
+  if(E.say.length)h+=`<div class="move"><span class="n">${U.sayH}</span>${E.brake?`<p class="w brake">${U.brake}</p>`:''}${E.say.map(s=>`<p class="t">${QQ(esc(s.t))}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
+  if(E.ask.length)h+=`<div class="move"><span class="n">${esc(askH)}</span>${E.ask.map(s=>`<p class="t">${esc(s.t)}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
+  if(E.refl.length)h+=`<div class="move"><span class="n">${U.reflH}</span><p class="w">${S.role===0?U.reflSubSelf:U.reflSub}</p>${E.homeQ?`<p class="t"><b>${E.homeQ}</b></p>`:''}${E.refl.map(s=>`<p class="t">${esc(s.t)}</p><p class="w">${esc(s.w)}</p>`).join('')}</div>`;
+  if(E.costs.length)h+=`<div class="move"><span class="n">${E.locked.length?U.costH:U.costHFree}</span>${E.costHope?`<p class="w">${U.costHope}</p>`:''}${E.costs.map(s=>`<p class="t">${s}</p>`).join('')}</div>`;
+  h+=`</div></div>`;
+  h+=`<div><h3>${U.glossH}</h3><div class="gloss">${U.gloss.map(g=>`<div class="gl"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')}</div></div>`;
+  h+=`<div class="callout" style="background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--green)"><p class="eyebrow" style="color:var(--green-deep)">${U.exportH}</p><p>${U.exportNote}</p><div class="export-btns"><button class="btn primary" type="button" id="pdfBtn">${U.pdf}</button><button class="btn ghost" type="button" id="copyBtn">${U.copy}</button></div><p class="toast" id="copyMsg"></p><textarea class="ta" id="copyFallback" hidden></textarea></div>`;
+  h+=`<div class="callout gold"><p class="eyebrow">${U.coachH}</p><p>${U.coach}</p><div class="export-btns"><a class="btn" href="${U.coachUrl}" target="_blank" rel="noopener">${U.coachBtn}</a></div></div>`;
+  box.innerHTML=h;
+  $('#copyBtn').onclick=()=>copySum(evaluate());
+  $('#pdfBtn').onclick=()=>printSum(evaluate());
+  if(scroll){try{box.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 }
 
 /* ===== export ===== */
 function sumText(E){
-  const c=E.c;let t=`${T.title} · ${U.h}\n${U.verdict[E.verdict]} ${E.count} ${E.vtext}\n`;
+  const c=E.c;let t=`${T.title} · ${U.h}\n${U.formH.toUpperCase()}: ${U.form[E.form]} ${E.count}${E.ftext?' '+E.ftext:''}\n`;
   if(S.topic.trim())t+=fill(U.aboutTopic,c)+'\n';
-  t+='\n'+U.lesH.toUpperCase()+'\n'+E.top.map(i=>`- ${T.axes[i].name}: ${E.line(i)}${E.sideTag(i)?' ('+E.sideTag(i)+')':''}`).join('\n')+'\n';
+  if(E.top.length||E.homeLine)t+='\n'+U.lesH.toUpperCase()+'\n'+E.top.map(i=>`- ${T.axes[i].name}: ${E.line(i)}${E.sideTag(i)?' ('+E.sideTag(i)+')':''}`).concat(E.homeLine?[`- ${U.homeH}: ${E.homeLine}`]:[]).join('\n')+'\n';
+  if(E.verhakt)t+='\n'+U.verhaktH.toUpperCase()+'\n'+U.verhakt[E.verhakt]+'\n';
   t+='\n'+U.hypoH.toUpperCase()+'\n'+(E.hypo||U.hypoNone)+'\n';
   E.opp.forEach(o=>{t+='\n'+U.oppH.toUpperCase()+'\n'+o+'\n'});
-  if(E.locked.length)t+='\n'+U.gegenH.toUpperCase()+'\n'+U.gegen+'\n';
+  t+='\n'+U.verdictH.toUpperCase()+': '+U.verdict[E.verdict]+'\n'+E.vtext+' '+U.vdOwn+'\n';
+  if(E.locked.length&&E.mode!=='look')t+='\n'+U.gegenH.toUpperCase()+'\n'+E.gegen+'\n';
+  t+='\n'+U.movesHv[E.mode].toUpperCase()+'\n'+frameText(E)+'\n';
+  if(E.mode==='look')t+='\n'+U.lookH.toUpperCase()+'\n'+E.look+'\n';
+  if(E.say.length)t+='\n'+U.sayH.toUpperCase()+'\n'+(E.brake?U.brake+'\n':'')+E.say.map(s=>`- ${QQ(s.t)} (${s.w})`).join('\n')+'\n';
+  if(E.ask.length)t+='\n'+(E.addressee?fill(U.askHTo,{n:E.addressee}):S.role===0?U.askHOther:U.askH).toUpperCase()+'\n'+E.ask.map(s=>`- ${s.t} (${s.w})`).join('\n')+'\n';
+  if(E.refl.length)t+='\n'+U.reflH.toUpperCase()+'\n'+(E.homeQ?E.homeQ+'\n':'')+E.refl.map(s=>`- ${s.t} (${s.w})`).join('\n')+'\n';
+  if(E.costs.length)t+='\n'+(E.locked.length?U.costH:U.costHFree).toUpperCase()+'\n'+(E.costHope?U.costHope+'\n':'')+E.costs.map(s=>`- ${s}`).join('\n')+'\n';
+  t+='\n'+U.profH.toUpperCase()+'\n'+T.axes.map((a,i)=>`- ${a.name}: ${profState(E,a,i)[0]}`).join('\n')+'\n';
   t+='\n'+U.glossH.toUpperCase()+'\n'+U.gloss.map(g=>`- ${g[0]}: ${g[1]}`).join('\n')+'\n';
-  t+='\n'+U.sayH.toUpperCase()+'\n'+E.say.map(s=>`- ${QQ(s.t)} (${s.w})`).join('\n')+'\n';
-  t+='\n'+(E.addressee?fill(U.askHTo,{n:E.addressee}):S.role===0?U.askHOther:U.askH).toUpperCase()+'\n'+E.ask.map(s=>`- ${s.t} (${s.w})`).join('\n')+'\n';
-  if(E.refl.length)t+='\n'+U.reflH.toUpperCase()+'\n'+E.refl.map(s=>`- ${s.t} (${s.w})`).join('\n')+'\n';
-  t+='\n'+U.profH.toUpperCase()+'\n'+T.axes.map((a,i)=>{const v=S.v[i];const st=Math.abs(v)===2?(v>0?a.poleA:a.poleB)+' · '+U.st.lock+(E.sideTag(i)?', '+E.sideTag(i):''):v===0?U.st.zero:(v>0?a.poleA:a.poleB)+' · '+U.st.tend+(E.sideTag(i)?', '+E.sideTag(i):'');return `- ${a.name}: ${st}`}).join('\n')+'\n';
   return t+'\n'+U.pFoot1+'\n'+U.pFoot2;
 }
 function copySum(E){
@@ -937,30 +1105,36 @@ function printSum(E){
   const c=E.c;
   const date=new Date().toLocaleDateString(L==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
   const dots=v=>{const pos=v===2?4:v===1?3:v===-1?1:v===-2?0:-1;return[0,1,2,3,4].map(k=>`<span class="dot${k===pos?(Math.abs(v)===2?' lock':' on'):''}"></span>`).join('')};
-  const tagCls=E.verdict==='bug'?'':E.verdict==='feature'?' feature':' schwel';
+  const tagCls=E.form==='flaeche'?'':E.form==='beweglich'?' neutral':' schwel';
+  const vCol=E.verdict==='bug'?'#D9552B':E.verdict==='feature'?'#2E9A48':'#6B6F76';
   let p1=`<section class="pg"><header><div><div class="kicker">${esc(fill(U.pKick1,{date}))}</div><h1>${U.p1H}</h1></div><img src="${LOGO_PRINT}" alt=""></header><main>`;
-  p1+=`<div class="pv"><div class="tag${tagCls}">${U.verdict[E.verdict]}</div><div class="count"><b>${esc(E.count)}</b> ${E.vtext} ${esc(U.pRole[S.role])}${E.addressee?' '+esc(fill(U.pNext,{n:E.addressee})):''}${S.topic.trim()?' '+esc(fill(U.aboutTopic,c)):''}</div></div>`;
+  p1+=`<div class="pv"><div class="tag${tagCls}">${U.form[E.form]}</div><div class="count"><b>${esc(E.count)}</b> ${esc(E.ftext)} ${esc(U.pRole[S.role])}${E.addressee?' '+esc(fill(U.pNext,{n:E.addressee})):''}${S.topic.trim()?' '+esc(fill(U.aboutTopic,c)):''}</div></div>`;
   p1+=`<div class="pprof">`;let ld='';
   T.axes.forEach((a,i)=>{if(a.dim!==ld){p1+=`<div class="pdim">${U.dims[a.dim]} · ${esc(T.bridges[a.dim].split(':').slice(1).join(':').trim())}</div>`;ld=a.dim}
     const v=S.v[i],lock=Math.abs(v)===2;const who=lock?(E.sideTag(i)||'')+'':(v===0?U.st.zero:U.st.tend+(E.sideTag(i)&&E.sideTag(i)!==U.st.both?', '+E.sideTag(i):''));
     p1+=`<div class="prw"><div class="axis">${a.name}</div><div class="pole">${esc(a.poleB)}</div><div class="scale">${dots(v)}</div><div class="pole r">${esc(a.poleA)}</div><div class="who${lock?' lock':''}">${esc(who)}</div></div>`});
   p1+=`</div>`;
-  if(E.top.length)p1+=`<div class="ples"><h2>${U.lesH}<span>.</span></h2>${E.top.map(i=>`<p><b>${T.axes[i].name}</b>${esc(E.line(i))}</p>`).join('')}</div>`;
+  if(E.top.length||E.homeLine)p1+=`<div class="ples"><h2>${U.lesH}<span>.</span></h2>${E.top.map(i=>`<p><b>${T.axes[i].name}</b>${esc(E.line(i))}</p>`).join('')}${E.homeLine?`<p><b>${U.homeH}</b>${esc(E.homeLine)}</p>`:''}</div>`;
+  if(E.verhakt)p1+=`<div class="hypo"><b>${U.verhaktH}</b><p style="margin:1mm 0 0">${esc(U.verhakt[E.verhakt])}</p></div>`;
   p1+=`<div class="hypo"><b>${U.hypoH}</b><p style="margin:1mm 0 0">${esc(E.hypo||U.hypoNone)}</p></div>`;
   E.opp.forEach(o=>{p1+=`<div class="hypo"><b>${U.oppH}</b><p style="margin:1mm 0 0">${esc(o)}</p></div>`});
   if(E.nZero>=4)p1+=`<div class="hypo"><b>${U.unusedH}</b><p style="margin:1mm 0 0">${esc(fill(U.unused,{n:numw(E.nZero)}))}</p></div>`;
-  p1+=`</main><footer><div>${U.pFoot1}</div><div>${U.pSite} · 1/2</div></footer></section>`;
-  const frame=S.role===1?fill(U.frame2,{other:(S.next===0?c.B:S.next===1?c.A:(L==='de'?'Die andere Seite':'The other side'))}):S.role===2?U.frame3:(E.nP>=E.nM?U.frame1P:U.frame1M);
+  p1+=`</main><footer><div>${U.pFoot1}</div><div>${U.pSite}</div></footer></section>`;
   const askH=E.addressee?fill(U.askHTo,{n:E.addressee}):(S.role===0?U.askHOther:U.askH);
   let p2=`<section class="pg"><header><div><div class="kicker">${esc(fill(U.pKick2,{to:E.addressee?fill(U.pTo,{n:E.addressee}):''}))}</div><h1>${U.p2H}</h1></div><img src="${LOGO_PRINT}" alt=""></header><main>`;
-  p2+=`<div class="pframe"><h3>${U.frameH}</h3><p>${esc(frame)}</p></div>`;
-  p2+=`<div class="pblock"><h2>${U.sayH}<span>.</span></h2><ul class="say">${E.say.map(s=>`<li><span class="t">${esc(s.t)}</span><span class="why">${esc(s.w)}</span></li>`).join('')}</ul></div>`;
+  p2+=`<div class="hypo" style="border-left-color:${vCol};margin-top:0"><b style="color:${vCol}">${U.verdictH}: ${U.verdict[E.verdict]}</b><p style="margin:1mm 0 0">${E.vtext} ${U.vdOwn}</p></div>`;
+  p2+=`<div class="pframe"><h3>${U.movesHv[E.mode]}</h3><p>${esc(frameText(E))}</p></div>`;
+  if(E.mode==='look')p2+=`<div class="pblock"><h2>${U.lookH}<span>.</span></h2><p>${E.look}</p></div>`;
+  if(E.say.length)p2+=`<div class="pblock"><h2>${U.sayH}<span>.</span></h2>${E.brake?`<p class="small">${U.brake}</p>`:''}<ul class="say">${E.say.map(s=>`<li><span class="t">${esc(s.t)}</span><span class="why">${esc(s.w)}</span></li>`).join('')}</ul></div>`;
   p2+=`<div class="two"><div class="pblock"><h2>${esc(askH)}<span>.</span></h2><ol>${E.ask.map(s=>`<li><span class="q">${esc(s.t)}</span><span class="why">${esc(s.w)}</span></li>`).join('')}</ol></div>`;
-  p2+=`<div class="pblock"><h2>${U.reflH}<span>.</span></h2><p class="small">${S.role===0?U.reflSubSelf:U.reflSub}</p><ol>${E.refl.map(s=>`<li><span class="q">${esc(s.t)}</span><span class="why">${esc(s.w)}</span></li>`).join('')}</ol></div></div>`;
-  if(E.locked.length)p2+=`<div class="gegen"><b>${U.gegenH}</b> · ${U.gegen}</div>`;
-  p2+=`<div class="pgloss"><h3>${U.glossH}</h3>${U.gloss.map(g=>`<p><b>${esc(g[0])}</b> ${esc(g[1])}</p>`).join('')}</div>`;
-  p2+=`</main><footer><div>${U.pFoot2}</div><div>${U.pCoach} · 2/2</div></footer></section>`;
-  $('#printSheet').innerHTML=p1+p2;
+  p2+=`<div class="pblock"><h2>${U.reflH}<span>.</span></h2><p class="small">${E.homeQ?E.homeQ:(S.role===0?U.reflSubSelf:U.reflSub)}</p><ol>${E.refl.map(s=>`<li><span class="q">${esc(s.t)}</span><span class="why">${esc(s.w)}</span></li>`).join('')}</ol></div></div>`;
+  p2+=`</main><footer><div>${U.pFoot2}</div><div>${U.pCoach}</div></footer></section>`;
+  let p3=`<section class="pg"><header><div><div class="kicker">${esc(fill(U.pKick3,{date}))}</div><h1>${U.p3H}</h1></div><img src="${LOGO_PRINT}" alt=""></header><main>`;
+  if(E.costs.length)p3+=`<div class="pblock pcost"><h2>${E.locked.length?U.costH:U.costHFree}<span>.</span></h2>${E.costHope?`<p class="small">${U.costHope}</p>`:''}<ol>${E.costs.map(s=>`<li><span class="q">${s}</span></li>`).join('')}</ol></div>`;
+  if(E.locked.length&&E.mode!=='look')p3+=`<div class="gegen" style="margin:0 0 5mm"><b>${U.gegenH}</b> · ${E.gegen}</div>`;
+  p3+=`<div class="pgloss"><h3>${U.glossH}</h3>${U.gloss.map(g=>`<p><b>${esc(g[0])}</b> ${esc(g[1])}</p>`).join('')}</div>`;
+  p3+=`</main><footer><div>${U.pFoot1}</div><div>${U.pSite}</div></footer></section>`;
+  $('#printSheet').innerHTML=p1+p2+p3;
   window.print();
 }
 
