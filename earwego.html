@@ -68,22 +68,37 @@
   .ewg-kachel__rolle { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .ewg-kachel strong { font-family: 'Oswald', sans-serif; font-size: 1.6rem; text-transform: uppercase; line-height: 1.1; }
   .ewg-kachel em { font-size: 0.95rem; }
+  .ewg-lang { display: inline-flex; gap: 2px; margin-left: 1rem; vertical-align: middle; }
+  .ewg-lang button { font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.25rem 0.5rem; border: 1px solid rgba(255,255,255,0.45); background: transparent; color: #fff; cursor: pointer; border-radius: 4px; }
+  .ewg-lang button[aria-current="true"] { background: #fff; color: #111114; }
+  [data-ewg-lang][hidden] { display: none; }
+  [data-ewg-lang="de"] .ewg-kachel__rolle { letter-spacing: 0; font-size: 0.56rem; overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    .ewg-kopf__innen { flex-wrap: wrap; row-gap: 0.35rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+    .ewg-kopf__marke { white-space: nowrap; }
+    .ewg-kopf__innen nav { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .ewg-lang { margin-left: 0; }
+  }
   </style>
-  <noscript><style>.ewg-seite[hidden] { display: block; }</style></noscript>
+  <noscript><style>[data-ewg-lang="en"][hidden], [data-ewg-lang="en"] .ewg-seite[hidden] { display: block; }</style></noscript>
 </head>
 <body>
 
 <!-- Ear We Go: eine Datei fuer alle QR-Adressen unter /earwego/ (Rewrite in _redirects).
      /earwego/robin/ zeigt den Abschnitt data-ewg="robin" usw., /earwego/situations/ den Generator,
+     Zweisprachig seit 30.12.2026: derselbe Pfad zeigt Deutsch (Schnabel trifft Ohr, 2. Edition) oder Englisch (Ear We Go),
+     je nach Browsersprache, umschaltbar ueber DE/EN im Kopf (Auswahl bleibt im Browser gespeichert).
      /earwego die Uebersicht. Erzeugt am 21.12.2026 aus dem Regelwerk (06_Ear-We-Go/00_Regelwerk).
      Noch nicht oeffentlich: noindex, nicht in Navigation, Sitemap oder llms.txt. -->
 
+<div data-ewg-lang="en" hidden>
 <header class="ewg-kopf">
   <div class="container ewg-kopf__innen">
     <a href="/earwego" class="ewg-kopf__marke">Ear We Go</a>
     <nav aria-label="Ear We Go">
       <a href="/earwego">Characters</a>
       <a href="/earwego/situations/">Situations</a>
+      <span class="ewg-lang"><button type="button" data-ewg-set="de">DE</button><button type="button" data-ewg-set="en" aria-current="true">EN</button></span>
     </nav>
   </div>
 </header>
@@ -108,7 +123,7 @@
       </a>
       <a class="ewg-kachel" href="/earwego/sasha/" style="--sto-color:#46C568;">
         <span class="ewg-kachel__bild"><img src="/earwego-sasha.webp" alt="" width="536" height="601" loading="lazy"></span>
-        <span class="ewg-kachel__rolle">Voice · Feelings</span>
+        <span class="ewg-kachel__rolle">Voice · Self-disclosure</span>
         <strong>Sasha</strong>
         <em>the Sharer</em>
       </a>
@@ -120,7 +135,7 @@
       </a>
       <a class="ewg-kachel" href="/earwego/billie/" style="--sto-color:#FF5757;">
         <span class="ewg-kachel__bild"><img src="/earwego-billie.webp" alt="" width="610" height="630" loading="lazy"></span>
-        <span class="ewg-kachel__rolle">Voice · Request</span>
+        <span class="ewg-kachel__rolle">Voice · Appeal</span>
         <strong>Billie</strong>
         <em>the Boss</em>
       </a>
@@ -132,7 +147,7 @@
       </a>
       <a class="ewg-kachel" href="/earwego/max/" style="--sto-color:#46C568;">
         <span class="ewg-kachel__bild"><img src="/earwego-max.webp" alt="" width="383" height="613" loading="lazy"></span>
-        <span class="ewg-kachel__rolle">Ear · Feelings</span>
+        <span class="ewg-kachel__rolle">Ear · Self-disclosure</span>
         <strong>Max</strong>
         <em>the Mirror</em>
       </a>
@@ -144,7 +159,7 @@
       </a>
       <a class="ewg-kachel" href="/earwego/danny/" style="--sto-color:#FF5757;">
         <span class="ewg-kachel__bild"><img src="/earwego-danny.webp" alt="" width="440" height="534" loading="lazy"></span>
-        <span class="ewg-kachel__rolle">Ear · Request</span>
+        <span class="ewg-kachel__rolle">Ear · Appeal</span>
         <strong>Danny</strong>
         <em>the Doer</em>
       </a>
@@ -239,10 +254,10 @@
         <img src="/earwego-sasha.webp" alt="Sasha the Sharer, character from Ear We Go" width="536" height="601">
       </div>
       <div>
-        <div class="character-tag">Voice · Feelings</div>
+        <div class="character-tag">Voice · Self-disclosure</div>
         <h2 class="ewg-name">Sasha <em>the Sharer</em></h2>
         <p class="ewg-desc">Sasha sends I-messages and takes a very active part by sharing a personal view of the world. Open and present, and sometimes a lot of airtime.</p>
-        <div class="character-quote">"I have a feeling that I need…"</div>
+        <div class="character-quote">"I feel … when …"</div>
       </div>
     </div>
   </div>
@@ -293,7 +308,7 @@
           <li>&quot;I am so glad that…&quot;</li>
         </ul>
       </div>
-      <p class="ewg-tip">Stuck for a word? The feelings wheel in the box goes from mild to strong.</p>
+      <p class="ewg-tip">Stuck for a word? The Mixed feelings card in the box goes from mild to strong.</p>
       <p class="ewg-tip">Max the Mirror is the ear on the same side. <a href="/earwego/max/">Meet Max</a></p>
       <p class="ewg-tip">Need something to say? <a href="/earwego/situations/">Draw a situation</a></p>
     </div>
@@ -402,7 +417,7 @@
         <img src="/earwego-billie.webp" alt="Billie the Boss, character from Ear We Go" width="610" height="630">
       </div>
       <div>
-        <div class="character-tag">Voice · Request</div>
+        <div class="character-tag">Voice · Appeal</div>
         <h2 class="ewg-name">Billie <em>the Boss</em></h2>
         <p class="ewg-desc">Billie gives instructions, suggests solutions and takes a very active part in the conversation. For Billie, every sentence is a way to get something done.</p>
         <div class="character-quote">"You do that, please!"</div>
@@ -570,7 +585,7 @@
         <img src="/earwego-max.webp" alt="Max the Mirror, character from Ear We Go" width="383" height="613">
       </div>
       <div>
-        <div class="character-tag">Ear · Feelings</div>
+        <div class="character-tag">Ear · Self-disclosure</div>
         <h2 class="ewg-name">Max <em>the Mirror</em></h2>
         <p class="ewg-desc">Max hears I-messages and actively mirrors them back to the other person. Max listens with fine antennae for what was never meant to be said but slipped out anyway.</p>
         <div class="character-quote">"Sounds like you wish for more…?"</div>
@@ -587,7 +602,7 @@
         <ul>
           <li>Hear the feeling behind the sentence.</li>
           <li>Mirror it back as a question, in your own words.</li>
-          <li>Guess the need. Quiet? Closeness? Being understood?</li>
+          <li>Guess the need. Closeness? Safety? Being understood?</li>
           <li>Stay with the other person. Do not talk about yourself.</li>
           <li>Leave the facts and the to-dos aside.</li>
         </ul>
@@ -620,7 +635,7 @@
           <li>&quot;You would like more…?&quot;</li>
         </ul>
       </div>
-      <p class="ewg-tip">Max sits in the hot seat in the bonus level Yes, exactly. The feelings wheel and the eight need cards help you find the word.</p>
+      <p class="ewg-tip">Stuck for a word? The Mixed feelings card and the ten need cards help you find it.</p>
       <p class="ewg-tip">Sasha the Sharer is the voice on the same side. <a href="/earwego/sasha/">Meet Sasha</a></p>
       <p class="ewg-tip">Need something to say? <a href="/earwego/situations/">Draw a situation</a></p>
     </div>
@@ -652,7 +667,7 @@
         <div class="character-tag">Ear · Relationship</div>
         <h2 class="ewg-name">Sam <em>the Sensitive</em></h2>
         <p class="ewg-desc">Sam hears you- and we-messages and takes everything personally, the kind words as much as the harsh ones. Every frown, every pause: Sam&#x27;s sensors pick it up.</p>
-        <div class="character-quote">"Wait, is this about me?"</div>
+        <div class="character-quote">"So you think I am …?"</div>
       </div>
     </div>
   </div>
@@ -687,7 +702,7 @@
     <div>
       <div class="character-block">
         <h3>The bin is full</h3>
-        <p class="ewg-bin">Sam answers: <strong>"So I am the lazy one again?"</strong></p>
+        <p class="ewg-bin">Sam answers: <strong>"Are you saying I am lazy?"</strong></p>
       </div>
       <div class="character-block" style="margin-top:2rem;">
         <h3>Lines to borrow</h3>
@@ -728,7 +743,7 @@
         <img src="/earwego-danny.webp" alt="Danny the Doer, character from Ear We Go" width="440" height="534">
       </div>
       <div>
-        <div class="character-tag">Ear · Request</div>
+        <div class="character-tag">Ear · Appeal</div>
         <h2 class="ewg-name">Danny <em>the Doer</em></h2>
         <p class="ewg-desc">Danny hears requests (to-dos) and acts fast, but talks less and tends to react. In every sentence Danny hears one thing: what am I supposed to do now?</p>
         <div class="character-quote">"Okay, I am on it."</div>
@@ -815,7 +830,7 @@
     <a href="/earwego" class="ewg-zurueck">← All characters</a>
     <div class="character-tag" style="background:#fff;color:#111114;">Situation generator</div>
     <h2 class="ewg-name">One sentence. Four ears.</h2>
-    <p class="ewg-desc">117 sentences for when the nine cards in the box are not enough. Draw a card, pick A, B or C and play it exactly like a printed one.</p>
+    <p class="ewg-desc">117 sentences for when the cards in the box are not enough. Draw a card, pick A, B or C and play it exactly like a printed one.</p>
   </div>
 </div>
 
@@ -847,19 +862,19 @@
         <ul>
           <li>Tap Next card instead of turning over a situation card.</li>
           <li>Read A, B or C word for word. Do not act it out yet.</li>
-          <li>Then play the level you are on: draw, say, answer, slap.</li>
+          <li>Then play as usual: say it in your voice, answer with your ear, slap the colours.</li>
         </ul>
       </div>
       <div class="character-block" style="margin-top:2rem;">
         <h3>The sets</h3>
         <ul>
-          <li><strong>From the box:</strong> The 27 sentences printed on the cards.</li>
+          <li><strong>From the box:</strong> A selection of the sentences printed on the cards.</li>
           <li><strong>More from home:</strong> Everyday life under one roof.</li>
           <li><strong>Who are we?</strong> Who belongs, what we want and how we decide.</li>
           <li><strong>At work:</strong> Teams, meetings and shared kitchens.</li>
         </ul>
       </div>
-      <p class="ewg-tip">Who are we? works best from Level 3. These sentences have no right answer, so the ears make all the difference.</p>
+      <p class="ewg-tip">Who are we? works best once you know the game. These sentences have no right answer, so the ears make all the difference.</p>
     </div>
   </div>
 </div>
@@ -889,19 +904,852 @@
   </div>
 </footer>
 
+</div>
+
+<div data-ewg-lang="de" hidden>
+<header class="ewg-kopf">
+  <div class="container ewg-kopf__innen">
+    <a href="/earwego" class="ewg-kopf__marke">Schnabel trifft Ohr</a>
+    <nav aria-label="Schnabel trifft Ohr">
+      <a href="/earwego">Figuren</a>
+      <a href="/earwego/situations/">Situationen</a>
+      <span class="ewg-lang"><button type="button" data-ewg-set="de" aria-current="true">DE</button><button type="button" data-ewg-set="en">EN</button></span>
+    </nav>
+  </div>
+</header>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Schnabel trifft Ohr</h1>
+
+<article class="ewg-seite" data-ewg="hub" data-titel="" hidden>
+<div class="character-hero" style="--sto-color:#fff;">
+  <div class="container">
+    <div class="character-tag" style="background:#fff;color:#111114;">Ein Kommunikationsspiel</div>
+    <h2 class="ewg-name">Schnabel trifft Ohr</h2>
+    <p class="ewg-desc">Ein Satz. Vier Ohren. Scanne eine Figurenkarte und lies, wie du sie spielst, oder zieh eine frische Situation.</p>
+    <a href="/earwego/situations/" class="btn btn--primary" style="margin-top:1.5rem;">Situation ziehen</a>
+  </div>
+</div>
+<div class="container">
+  <div class="ewg-kacheln">
+      <a class="ewg-kachel" href="/earwego/robin/" style="--sto-color:#4195CB;">
+        <span class="ewg-kachel__bild"><img src="/earwego-robin.webp" alt="" width="499" height="613" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Sachschnabel</span>
+        <strong>Robin</strong>
+        <em>Ratio</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/sasha/" style="--sto-color:#46C568;">
+        <span class="ewg-kachel__bild"><img src="/earwego-sasha.webp" alt="" width="536" height="601" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Selbstkundgabeschnabel</span>
+        <strong>Sasha</strong>
+        <em>Selfie</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/jules/" style="--sto-color:#FFC107;">
+        <span class="ewg-kachel__bild"><img src="/earwego-jules.webp" alt="" width="546" height="562" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Beziehungsschnabel</span>
+        <strong>Jules</strong>
+        <em>Jury</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/billie/" style="--sto-color:#FF5757;">
+        <span class="ewg-kachel__bild"><img src="/earwego-billie.webp" alt="" width="610" height="630" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Appellschnabel</span>
+        <strong>Billie</strong>
+        <em>Boss</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/dylan/" style="--sto-color:#4195CB;">
+        <span class="ewg-kachel__bild"><img src="/earwego-dylan.webp" alt="" width="472" height="564" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Sachohr</span>
+        <strong>Dylan</strong>
+        <em>Detektiv</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/max/" style="--sto-color:#46C568;">
+        <span class="ewg-kachel__bild"><img src="/earwego-max.webp" alt="" width="383" height="613" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Selbstkundgabeohr</span>
+        <strong>Max</strong>
+        <em>Mitgefühl</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/sam/" style="--sto-color:#FFC107;">
+        <span class="ewg-kachel__bild"><img src="/earwego-sam.webp" alt="" width="380" height="597" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Beziehungsohr</span>
+        <strong>Sam</strong>
+        <em>Sensibel</em>
+      </a>
+      <a class="ewg-kachel" href="/earwego/danny/" style="--sto-color:#FF5757;">
+        <span class="ewg-kachel__bild"><img src="/earwego-danny.webp" alt="" width="440" height="534" loading="lazy"></span>
+        <span class="ewg-kachel__rolle">Appellohr</span>
+        <strong>Danny</strong>
+        <em>Durchstarter</em>
+      </a>
+  </div>
+</div>
+</article>
+
+<article class="ewg-seite ewg-hell" data-ewg="robin" data-titel="Robin Ratio" style="--sto-color:#4195CB;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-robin.webp" alt="Robin the Rational, Figur aus Schnabel trifft Ohr" width="499" height="613">
+      </div>
+      <div>
+        <div class="character-tag">Sachschnabel</div>
+        <h2 class="ewg-name">Robin <em>Ratio</em></h2>
+        <p class="ewg-desc">Robin sendet Zahlen, Daten, Fakten, liebt Logik und nimmt aktiv am Gespräch teil. Gefühle? Die parkt Robin hinterm Haus.</p>
+        <div class="character-quote">„Es ist …, weil … und deswegen …“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Robin</h3>
+        <ul>
+          <li>Sag, was der Fall ist. Nenne Zahlen, Uhrzeiten und Fakten.</li>
+          <li>Kläre die Begriffe. Ab wann genau ist etwas voll?</li>
+          <li>Liefere Grund und Folgerung: weil und deswegen.</li>
+          <li>Komm immer wieder zum eigentlichen Thema zurück.</li>
+          <li>Lass weg, wie du dich fühlst und was du vom anderen hältst.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst die Fakten. Du eröffnest das Gespräch, du wartest nicht darauf.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Beweg dich langsam und ruhig.</li>
+          <li>Deine Stimme ist klar und fest.</li>
+          <li>Setz ein Pokerface auf.</li>
+          <li>Schau auf Dinge, den Müll, die Uhr, dein Klemmbrett, statt auf Menschen.</li>
+          <li>Halte mindestens eine Armlänge Abstand.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Robin sagt: <strong>„Der Müll ist voll.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Die Zahlen zeigen …“</li>
+          <li>„Objektiv betrachtet …“</li>
+          <li>„Genau genommen …“</li>
+          <li>„Das ist das dritte Mal diese Woche.“</li>
+          <li>„Der Punkt ist …“</li>
+          <li>„Statistisch gesehen …“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Dylan Detektiv ist das Ohr auf derselben Seite. <a href="/earwego/dylan/">Zu Dylan</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item active">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite" data-ewg="sasha" data-titel="Sasha Selfie" style="--sto-color:#46C568;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-sasha.webp" alt="Sasha the Sharer, Figur aus Schnabel trifft Ohr" width="536" height="601">
+      </div>
+      <div>
+        <div class="character-tag">Selbstkundgabeschnabel</div>
+        <h2 class="ewg-name">Sasha <em>Selfie</em></h2>
+        <p class="ewg-desc">Sasha sendet Ich-Botschaften und nimmt sehr aktiv am Gespräch teil, mit der eigenen Sicht auf die Welt. Offen und präsent, manchmal mit viel Redezeit.</p>
+        <div class="character-quote">„Ich bin …, wenn …“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Sasha</h3>
+        <ul>
+          <li>Sprich von dir. Fang deinen Satz mit Ich an.</li>
+          <li>Teile Gedanken, Gefühle und was in dir vorgeht, gern ausführlich.</li>
+          <li>Erkläre, was dein Gefühl mit dir macht.</li>
+          <li>Erzähl die Vorgeschichte.</li>
+          <li>Lenk das Gespräch zurück zu dir.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst ich. Mein Innenleben kommt vor den Fakten und vor dir.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Achtung</h3>
+        <p>Zu viel Redezeit. Aus Mitteilen wird Selbstdarstellung.</p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Lebendige Stimme, lebendiger Körper.</li>
+          <li>Viele Gesten, die erklären und ausschmücken.</li>
+          <li>Starker Blickkontakt, auf der Suche nach Resonanz.</li>
+          <li>Geh näher ran und wieder weg.</li>
+          <li>Eine Hand aufs Herz.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Sasha sagt: <strong>„Mich nervt, dass nur ich das merke.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Für mich fühlt sich das an wie …“</li>
+          <li>„Mir ist aufgefallen, dass ich …“</li>
+          <li>„Ich erkläre dir mal, was bei mir los ist.“</li>
+          <li>„Das geht mir richtig nah.“</li>
+          <li>„Ich brauche einen Moment.“</li>
+          <li>„Ich bin so froh, dass …“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Dir fehlt das Wort? Die Karte Gefühlssalat im Spiel geht von mild bis stark.</p>
+      <p class="ewg-tip">Max Mitgefühl ist das Ohr auf derselben Seite. <a href="/earwego/max/">Zu Max</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item active">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite" data-ewg="jules" data-titel="Jules Jury" style="--sto-color:#FFC107;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-jules.webp" alt="Jules the Judge, Figur aus Schnabel trifft Ohr" width="546" height="562">
+      </div>
+      <div>
+        <div class="character-tag">Beziehungsschnabel</div>
+        <h2 class="ewg-name">Jules <em>Jury</em></h2>
+        <p class="ewg-desc">Jules bringt sehr aktiv die Beziehung ins Spiel, durch Du- und Wir-Botschaften. Wen Jules mag, der bekommt einen Orden. Alle anderen bekommen ein Urteil.</p>
+        <div class="character-quote">„Du bist so ein guter / schlechter Freund!“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Jules</h3>
+        <ul>
+          <li>Fang deinen Satz mit Du oder Wir an.</li>
+          <li>Urteile. Wer ist gut, wer ist schlecht, wer ist fair?</li>
+          <li>Sprich darüber, wie wir in dieser Familie miteinander umgehen.</li>
+          <li>Steck Menschen in Schubladen: immer, nie, typisch.</li>
+          <li>Bewerte die Person, nicht die Sache.</li>
+          <li>Lob zählt auch. Jules verteilt Orden genauso wie Urteile.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst die Beziehung. Du eröffnest das Gespräch, du wartest nicht darauf.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Steh aufrecht und präsent.</li>
+          <li>Nutze dein Gesicht: Stirn runzeln, Kopf schütteln, strahlen.</li>
+          <li>Unterstreiche jedes Urteil mit den Händen.</li>
+          <li>Schau den Leuten direkt in die Augen.</li>
+          <li>Komm nah ran, wenn du jemanden magst.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Jules sagt: <strong>„Du siehst so etwas nie.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Du bist großartig!“</li>
+          <li>„Das ist so typisch für dich.“</li>
+          <li>„Nie machst du …“</li>
+          <li>„Immer machst du …“</li>
+          <li>„So gehen wir nicht miteinander um.“</li>
+          <li>„Wir sind doch ein Team, oder?“</li>
+          <li>„Das sagt viel über dich.“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Sam Sensibel ist das Ohr auf derselben Seite. <a href="/earwego/sam/">Zu Sam</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item active">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite ewg-hell" data-ewg="billie" data-titel="Billie Boss" style="--sto-color:#FF5757;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-billie.webp" alt="Billie the Boss, Figur aus Schnabel trifft Ohr" width="610" height="630">
+      </div>
+      <div>
+        <div class="character-tag">Appellschnabel</div>
+        <h2 class="ewg-name">Billie <em>Boss</em></h2>
+        <p class="ewg-desc">Billie erteilt Anweisungen und macht Lösungsvorschläge, sehr aktiv im Gespräch. Für Billie ist jeder Satz ein Mittel, damit etwas passiert.</p>
+        <div class="character-quote">„Mach du das bitte!“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Billie</h3>
+        <ul>
+          <li>Sag klar, wer was bis wann tun soll.</li>
+          <li>Stell Fragen, die eigentlich Anweisungen sind: Könntest du …?</li>
+          <li>Biete eine Lösung an, bevor jemand danach fragt.</li>
+          <li>Mach Druck: jetzt, heute, vor dem Essen.</li>
+          <li>Lenk das Gespräch dahin, wo du es haben willst.</li>
+        </ul>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Zwei Arten zu fordern</h3>
+        <ul>
+          <li><strong>Offener Appell:</strong> direkt, klar, fordernd.</li>
+          <li><strong>Versteckter Appell:</strong> verpackt in Lob, Vorwurf oder „das muss halt gemacht werden“.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst das, was passieren soll. Fakten und Gefühle können warten.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Achtung</h3>
+        <p>Herumkommandieren. Alles wird zur Aufgabe für jemand anderen.</p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Nimm dir Raum.</li>
+          <li>Zeig mit dem Finger und gestikuliere nach vorn.</li>
+          <li>Direkter Blickkontakt, du wartest auf eine Reaktion.</li>
+          <li>Lehn dich vor. Du bist schon auf dem Sprung.</li>
+          <li>Eine feste, laute Stimme.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Billie sagt: <strong>„Bring bitte den Müll raus.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Könntest du bitte …“</li>
+          <li>„Wärst du so nett und …?“</li>
+          <li>„Was wir jetzt brauchen, ist …“</li>
+          <li>„Jemand müsste mal …“</li>
+          <li>„Das willst du doch auch.“</li>
+          <li>„Na los.“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Danny Durchstarter ist das Ohr auf derselben Seite. <a href="/earwego/danny/">Zu Danny</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item active">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite ewg-hell" data-ewg="dylan" data-titel="Dylan Detektiv" style="--sto-color:#4195CB;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-dylan.webp" alt="Dylan the Detective, Figur aus Schnabel trifft Ohr" width="472" height="564">
+      </div>
+      <div>
+        <div class="character-tag">Sachohr</div>
+        <h2 class="ewg-name">Dylan <em>Detektiv</em></h2>
+        <p class="ewg-desc">Dylan hört prüfend auf Zahlen, Daten, Fakten und nimmt eher reagierend am Gespräch teil. Wie ein Detektiv prüft Dylan jeden Satz auf Logik und Lücken.</p>
+        <div class="character-quote">„Ähm, das widerspricht Punkt drei.“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Dylan</h3>
+        <ul>
+          <li>Hör im Satz nur die Fakten.</li>
+          <li>Prüf sie. Stimmt das? Seit wann? Wie viele?</li>
+          <li>Frag nach Zahlen, Uhrzeiten und Belegen.</li>
+          <li>Korrigiere Übertreibungen. Immer und nie stimmen selten.</li>
+          <li>Trenne, was beobachtet und was vermutet wurde.</li>
+          <li>Bleib nüchtern. Ton und Gefühle überhörst du.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst die Fakten. Du reagierst, du führst nicht.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Sitz still, leicht gebeugt.</li>
+          <li>Schau auf deine Notizen oder auf Dinge, nicht auf Menschen.</li>
+          <li>Halte Abstand.</li>
+          <li>Eine flache, gleichmäßige Stimme.</li>
+          <li>Wenn es emotional wird, wirst du zappelig: mit dem Fuß wippen, mit dem Stift klicken.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Dylan antwortet: <strong>„Stimmt, er quillt über.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Genau genommen …“</li>
+          <li>„Wenn ich dich korrigieren darf …“</li>
+          <li>„Seit wann genau?“</li>
+          <li>„Das lässt sich nicht belegen.“</li>
+          <li>„Es war zweimal, nicht dreimal.“</li>
+          <li>„Sicher wissen wir nur …“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Robin Ratio ist der Schnabel auf derselben Seite. <a href="/earwego/robin/">Zu Robin</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item active">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite" data-ewg="max" data-titel="Max Mitgefühl" style="--sto-color:#46C568;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-max.webp" alt="Max the Mirror, Figur aus Schnabel trifft Ohr" width="383" height="613">
+      </div>
+      <div>
+        <div class="character-tag">Selbstkundgabeohr</div>
+        <h2 class="ewg-name">Max <em>Mitgefühl</em></h2>
+        <p class="ewg-desc">Max hört Ich-Botschaften, fühlt mit und spiegelt sie aktiv an das Gegenüber zurück. Max hat feine Antennen für das, was nie gesagt werden sollte und trotzdem herausgerutscht ist.</p>
+        <div class="character-quote">„Hört sich so an, als würdest du dir mehr … wünschen?“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Max</h3>
+        <ul>
+          <li>Hör das Gefühl hinter dem Satz.</li>
+          <li>Spiegle es als Frage zurück, in deinen eigenen Worten.</li>
+          <li>Rate das Bedürfnis. Nähe? Sicherheit? Verstanden werden?</li>
+          <li>Bleib beim Gegenüber. Sprich nicht über dich.</li>
+          <li>Lass Fakten und To-dos beiseite.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst das Innenleben des anderen. Fakten und To-dos können warten.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Eine weiche, offene Haltung.</li>
+          <li>Ruhige, aufmerksame Gesten.</li>
+          <li>Viel Blickkontakt, suchend und einladend.</li>
+          <li>Den Kopf leicht geneigt.</li>
+          <li>Komm ein Stück näher.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Max antwortet: <strong>„Hört sich so an, als würdest du dir mehr Hilfe wünschen?“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Hört sich so an, als wärst du …?“</li>
+          <li>„Du hast genug von …?“</li>
+          <li>„Das ist dir wichtig, oder?“</li>
+          <li>„Wie ist das für dich?“</li>
+          <li>„Du klingst hin- und hergerissen.“</li>
+          <li>„Du hättest gern mehr …?“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Dir fehlt das Wort? Die Karte Gefühlssalat und die zehn Bedürfniskarten helfen beim Suchen.</p>
+      <p class="ewg-tip">Sasha Selfie ist der Schnabel auf derselben Seite. <a href="/earwego/sasha/">Zu Sasha</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item active">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite" data-ewg="sam" data-titel="Sam Sensibel" style="--sto-color:#FFC107;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-sam.webp" alt="Sam the Sensitive, Figur aus Schnabel trifft Ohr" width="380" height="597">
+      </div>
+      <div>
+        <div class="character-tag">Beziehungsohr</div>
+        <h2 class="ewg-name">Sam <em>Sensibel</em></h2>
+        <p class="ewg-desc">Sam hört Du- und Wir-Botschaften und nimmt alles persönlich, das Lob genauso wie die Kritik. Jedes Stirnrunzeln, jede Pause: Sams Sensoren schlagen an.</p>
+        <div class="character-quote">„Hältst du mich etwa für …?“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Sam</h3>
+        <ul>
+          <li>Hör jeden Satz als Botschaft über dich und das Gegenüber.</li>
+          <li>Deine Frage: Was hältst du von mir?</li>
+          <li>Reagiere auf Ton und Blicke, nicht auf den Inhalt.</li>
+          <li>Nimm es persönlich. Das Lob auch.</li>
+          <li>Frag zurück: Wie meinst du das?</li>
+          <li>Wenn du dich verletzt fühlst: verstummen, weggehen oder dich verteidigen.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst die Beziehung. Du reagierst, du führst nicht.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Halte die Hände nah am Körper.</li>
+          <li>Such den Blick derer, die dich mögen.</li>
+          <li>Meide den Blick derer, die dich kleinmachen.</li>
+          <li>Zeig jede Stimmung im Gesicht.</li>
+          <li>Sprich vorsichtig, taste dich vor.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Sam antwortet: <strong>„Willst du etwa sagen, ich bin faul?“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Willst du etwa sagen, ich bin …?“</li>
+          <li>„Was soll das denn heißen?“</li>
+          <li>„Nicht in diesem Ton, bitte.“</li>
+          <li>„Ich meinte ja nur …“</li>
+          <li>„Also bin ich schuld?“</li>
+          <li>„Danke, ich finde dich auch toll!“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Jules Jury ist der Schnabel auf derselben Seite. <a href="/earwego/jules/">Zu Jules</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item active">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+<article class="ewg-seite ewg-hell" data-ewg="danny" data-titel="Danny Durchstarter" style="--sto-color:#FF5757;" hidden>
+<div class="character-hero">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-hero__grid">
+      <div class="character-hero__img ewg-figur">
+        <img src="/earwego-danny.webp" alt="Danny the Doer, Figur aus Schnabel trifft Ohr" width="440" height="534">
+      </div>
+      <div>
+        <div class="character-tag">Appellohr</div>
+        <h2 class="ewg-name">Danny <em>Durchstarter</em></h2>
+        <p class="ewg-desc">Danny hört Appelle (To-dos) und handelt schnell, spricht aber dafür weniger und reagiert eher. In jedem Satz hört Danny nur eins: Was soll ich jetzt tun?</p>
+        <div class="character-quote">„Okay, bin schon dabei.“</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="character-body">
+    <div>
+      <div class="character-block">
+        <h3>So spielst du Danny</h3>
+        <ul>
+          <li>Hör in jedem Satz einen Auftrag.</li>
+          <li>Deine Frage: Was soll ich jetzt tun?</li>
+          <li>Antworte mit Ja, Nein oder einem Gegenvorschlag.</li>
+          <li>Frag, wer zuständig ist und bis wann.</li>
+          <li>Fass dich kurz. Handeln statt reden.</li>
+        </ul>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Zwei Arten zu reagieren</h3>
+        <ul>
+          <li><strong>Offener Appell:</strong> direkt darauf antworten.</li>
+          <li><strong>Versteckter Appell:</strong> ansprechen oder ausweichen.</li>
+        </ul>
+      </div>
+      <div class="faustregel">Faustregel: Erst das To-do. Alles andere ist Small Talk.</div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Achtung</h3>
+        <p>Dauerstress. Alles klingt nach Forderung.</p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Körpersprache</h3>
+        <ul>
+          <li>Angespannt, vorgebeugt, halb auf dem Sprung.</li>
+          <li>Wache Augen, die die Lage abschätzen.</li>
+          <li>Kurze, entschlossene Bewegungen.</li>
+          <li>Daumen hoch.</li>
+          <li>Geh auf das zu, was erledigt werden muss.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Der Müll ist voll</h3>
+        <p class="ewg-bin">Danny antwortet: <strong>„Okay, bin schon dabei.“</strong></p>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Sätze zum Ausleihen</h3>
+        <ul class="quotes-list">
+          <li>„Bin dran.“</li>
+          <li>„Soll ich das jetzt machen?“</li>
+          <li>„Was genau soll ich tun?“</li>
+          <li>„Das ist nicht meine Aufgabe.“</li>
+          <li>„Ist so gut wie erledigt.“</li>
+          <li>„Können wir loslegen?“</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">Billie Boss ist der Schnabel auf derselben Seite. <a href="/earwego/billie/">Zu Billie</a></p>
+      <p class="ewg-tip">Dir fehlt ein Satz? <a href="/earwego/situations/">Situation ziehen</a></p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item active">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item">Situationen</a>
+  </div>
+</nav>
+</article>
+
+<article class="ewg-seite" data-ewg="situations" data-titel="Situationen" hidden>
+<div class="character-hero" style="--sto-color:#fff;">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-tag" style="background:#fff;color:#111114;">Situationsgenerator</div>
+    <h2 class="ewg-name">Ein Satz. Vier Ohren.</h2>
+    <p class="ewg-desc">117 Sätze für den Fall, dass die Karten in der Schachtel nicht reichen. Zieh eine Karte, wähl A, B oder C und spiel den Satz wie einen gedruckten.</p>
+  </div>
+</div>
+
+<div class="container ewg-gen">
+  <div class="ewg-gen__grid">
+    <div>
+      <div class="ewg-karte" aria-live="polite">
+        <div class="ewg-karte__kopf">Situation</div>
+        <ol class="ewg-karte__saetze" id="ewg-saetze-de">
+          <li><span>A</span><p>Der Müll ist schon wieder voll.</p></li>
+          <li><span>B</span><p>Niemand hat entschieden, wo dieses Jahr Weihnachten ist.</p></li>
+          <li><span>C</span><p>Wir sind neun und haben acht Stühle.</p></li>
+        </ol>
+      </div>
+      <button type="button" class="btn btn--primary ewg-neu" id="ewg-neu-de">Nächste Karte</button>
+    </div>
+    <div>
+      <div class="character-block">
+        <h3>Ziehen aus</h3>
+        <div class="ewg-chips" id="ewg-chips-de">
+        <label class="ewg-chip"><input type="checkbox" value="box" checked> <span>Aus der Schachtel <small>27</small></span></label>
+        <label class="ewg-chip"><input type="checkbox" value="home" checked> <span>Mehr von zu Hause <small>27</small></span></label>
+        <label class="ewg-chip"><input type="checkbox" value="we" checked> <span>Wer sind wir? <small>42</small></span></label>
+        <label class="ewg-chip"><input type="checkbox" value="work"> <span>Bei der Arbeit <small>21</small></span></label>
+        </div>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>So geht es</h3>
+        <ul>
+          <li>Tippe auf Nächste Karte, statt eine Situationskarte aufzudecken.</li>
+          <li>Lies A, B oder C wörtlich vor. Spiel den Satz noch nicht.</li>
+          <li>Dann spielt ihr wie gewohnt: mit dem Schnabel sagen, mit dem Ohr antworten, auf die Farben klatschen.</li>
+        </ul>
+      </div>
+      <div class="character-block" style="margin-top:2rem;">
+        <h3>Die Stapel</h3>
+        <ul>
+          <li><strong>Aus der Schachtel:</strong> Eine Auswahl der Sätze, die auf den Karten stehen.</li>
+          <li><strong>Mehr von zu Hause:</strong> Alltag unter einem Dach.</li>
+          <li><strong>Wer sind wir?</strong> Wer dazugehört, was wir wollen und wie wir entscheiden.</li>
+          <li><strong>Bei der Arbeit:</strong> Teams, Meetings und Teeküchen.</li>
+        </ul>
+      </div>
+      <p class="ewg-tip">„Wer sind wir?“ passt am besten, wenn ihr das Spiel schon kennt. Diese Sätze haben keine richtige Antwort, die Ohren machen den Unterschied.</p>
+    </div>
+  </div>
+</div>
+<nav class="char-nav" aria-label="Figuren">
+  <div class="char-nav__inner">
+    <a href="/earwego/robin/" class="char-nav__item">Robin</a>
+    <a href="/earwego/sasha/" class="char-nav__item">Sasha</a>
+    <a href="/earwego/jules/" class="char-nav__item">Jules</a>
+    <a href="/earwego/billie/" class="char-nav__item">Billie</a>
+    <a href="/earwego/dylan/" class="char-nav__item">Dylan</a>
+    <a href="/earwego/max/" class="char-nav__item">Max</a>
+    <a href="/earwego/sam/" class="char-nav__item">Sam</a>
+    <a href="/earwego/danny/" class="char-nav__item">Danny</a>
+    <a href="/earwego/situations/" class="char-nav__item active">Situationen</a>
+  </div>
+</nav>
+</article>
+
+<footer class="ewg-fuss">
+  <div class="container ewg-fuss__innen">
+    <a href="/de/" class="ewg-fuss__von">
+      <span>Ein Spiel von</span>
+      <img src="/logo-white.svg" alt="Jacob Noon" width="110" height="50">
+    </a>
+    <p>Schnabel trifft Ohr ist ein Kommunikationsspiel von Jacob Noon, Trainer, Coach und Mediator in Berlin.</p>
+    <p class="ewg-fuss__links"><a href="/de/">jacobnoon.com</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+  </div>
+</footer>
+
+</div>
+
 <script>
   (function () {
+    var lang = null;
+    try { lang = window.localStorage.getItem('ewgLang'); } catch (e) {}
+    var q = /[?&]lang=(de|en)/.exec(window.location.search);
+    if (q) lang = q[1];
+    if (lang !== 'de' && lang !== 'en') lang = /^de/i.test(navigator.language || '') ? 'de' : 'en';
+    var marke = lang === 'de' ? 'Schnabel trifft Ohr' : 'Ear We Go';
+    document.documentElement.lang = lang;
+    var wurzel = document.querySelector('[data-ewg-lang="' + lang + '"]');
+    wurzel.hidden = false;
+    document.querySelectorAll('[data-ewg-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        try { window.localStorage.setItem('ewgLang', b.getAttribute('data-ewg-set')); } catch (e) {}
+        window.location.href = window.location.pathname + '?lang=' + b.getAttribute('data-ewg-set');
+      });
+    });
     var teile = window.location.pathname.toLowerCase().split('/').filter(Boolean);
     var ziel = teile[0] === 'earwego' && teile[1] ? teile[1] : 'hub';
-    var seite = document.querySelector('[data-ewg="' + ziel.replace(/[^a-z]/g, '') + '"]') || document.querySelector('[data-ewg="hub"]');
+    var seite = wurzel.querySelector('[data-ewg="' + ziel.replace(/[^a-z]/g, '') + '"]') || wurzel.querySelector('[data-ewg="hub"]');
     seite.hidden = false;
     var titel = seite.getAttribute('data-titel');
-    document.title = (titel ? titel + ' · ' : '') + 'Ear We Go · Jacob Noon';
+    document.title = (titel ? titel + ' · ' : '') + marke + ' · Jacob Noon';
 
     if (seite.getAttribute('data-ewg') !== 'situations') return;
-    var SETS = [{"id": "box", "name": "From the box", "s": ["The bin is full again.", "That is my jumper you are wearing.", "We are out of milk.", "Dinner is ready.", "You have been on your phone for two hours.", "It is my turn on the console.", "The dog has not been out yet.", "I was sitting there.", "The wifi is down.", "We are leaving in five minutes.", "There are clothes all over your floor.", "Your homework is still on the table.", "Grandma is coming on Sunday.", "There is a letter from your teacher.", "The car is at five percent.", "The loo roll is empty.", "You went into my room.", "The last biscuit is gone.", "We have been in this queue for twenty minutes.", "You are home late.", "It is half past nine.", "There are wet towels on the bathroom floor.", "You have a test tomorrow.", "Somebody ate my chocolate.", "The meeting started ten minutes ago.", "The printer is out of paper again.", "You are on mute."]}, {"id": "home", "name": "More from home", "s": ["The dishwasher is still full.", "Someone left the front door open.", "The lights are on in every room.", "The bus leaves in ten minutes.", "You have not touched your food.", "The tablet is at one percent.", "The remote has disappeared.", "She got a bigger piece than me.", "It is raining and we have no umbrella.", "We forgot the swimming bag.", "Your light is still on.", "My mother called again.", "The bathroom has been occupied for half an hour.", "My charger is gone again.", "Your alarm has been going for ten minutes.", "The fridge door is open.", "There is one slice of pizza left.", "Nobody has watered the plants.", "Your shoes are in the hallway.", "Nobody was in when the parcel came.", "The petrol light is on.", "The music is very loud.", "Your bike is blocking the door.", "The washing is still in the machine.", "It is your turn to cook.", "We are late again.", "You have not replied to my message."]}, {"id": "we", "name": "Who are we?", "s": ["Nobody has decided where Christmas is this year.", "Last year we were at your parents'.", "This year we are not doing presents.", "We open the presents in the morning.", "Someone has to host this year.", "The tree is still in the garage.", "It is our anniversary on Friday.", "You forgot our anniversary.", "Grandad wants to say a few words.", "There are nine of us and eight chairs.", "Uncle Pete has not been invited.", "Your ex is coming to the party.", "Your new girlfriend is not in the family chat yet.", "There is a second family chat.", "The family photo was taken without me.", "The cousins were not asked.", "We have never met your flatmates.", "The dog is not allowed at Grandma's.", "I heard it from the neighbours.", "The plus one is still blank.", "This was supposed to be just the two of us.", "You booked the holiday without asking.", "We voted, and it was three to two.", "Dad has already said yes.", "It is always the oldest who decides.", "We said we would decide together.", "The children were not asked.", "You have already ordered the pizza.", "I was not there when you decided.", "We have always done it this way.", "We still have no plan for New Year's Eve.", "Half of us want to stay in.", "Everyone else has already replied.", "You are the only one who wants a dog.", "We used to eat together.", "There is one bedroom left.", "The seating plan has changed.", "Mum has the final say.", "We have not all been in one room since summer.", "The flight leaves on Christmas Eve.", "We need a name for this group.", "Nobody has asked what I want."]}, {"id": "work", "name": "At work", "s": ["I sent you an email yesterday.", "The deadline is tomorrow.", "You were not in the meeting.", "The slides have changed again.", "Nobody took the minutes.", "The client has called three times.", "Your camera is off.", "The coffee machine is broken again.", "I was not on the invite.", "The report has your name on it.", "We decided that last week.", "It is ten past six and you are still here.", "The budget has been cut.", "Someone has booked my desk.", "The new colleague starts on Monday.", "Nobody has been told who is in charge.", "The team lunch was yesterday.", "There is a new seating plan.", "The decision was made in the corridor.", "We still have no name for the project.", "Your out of office is still on."]}];
-    var liste = document.getElementById('ewg-saetze');
-    var chips = document.querySelectorAll('#ewg-chips input');
+    var SETS = lang === 'de' ? [{"id": "box", "name": "Aus der Schachtel", "s": ["Der Müll ist schon wieder voll.", "Das ist mein Pulli, den du da anhast.", "Die Milch ist alle.", "Das Essen ist fertig.", "Du bist seit zwei Stunden am Handy.", "Ich bin dran mit der Konsole.", "Der Hund war noch nicht draußen.", "Da habe ich gesessen.", "Das WLAN ist weg.", "Wir fahren in fünf Minuten los.", "Dein Boden liegt voller Klamotten.", "Deine Hausaufgaben liegen noch auf dem Tisch.", "Oma kommt am Sonntag.", "Da ist ein Brief von deiner Lehrerin.", "Das Auto hat noch fünf Prozent.", "Das Klopapier ist alle.", "Du warst in meinem Zimmer.", "Der letzte Keks ist weg.", "Wir stehen seit zwanzig Minuten in dieser Schlange.", "Du kommst spät nach Hause.", "Es ist halb zehn.", "Im Bad liegen nasse Handtücher auf dem Boden.", "Du schreibst morgen eine Arbeit.", "Jemand hat meine Schokolade gegessen.", "Das Meeting hat vor zehn Minuten angefangen.", "Der Drucker hat schon wieder kein Papier.", "Du bist stumm geschaltet."]}, {"id": "home", "name": "Mehr von zu Hause", "s": ["Die Spülmaschine ist noch voll.", "Jemand hat die Haustür offen gelassen.", "In jedem Zimmer brennt Licht.", "Der Bus fährt in zehn Minuten.", "Du hast dein Essen nicht angerührt.", "Das Tablet hat noch ein Prozent.", "Die Fernbedienung ist verschwunden.", "Sie hat ein größeres Stück bekommen als ich.", "Es regnet und wir haben keinen Schirm.", "Wir haben die Schwimmtasche vergessen.", "Bei dir brennt noch Licht.", "Meine Mutter hat schon wieder angerufen.", "Das Bad ist seit einer halben Stunde besetzt.", "Mein Ladekabel ist schon wieder weg.", "Dein Wecker klingelt seit zehn Minuten.", "Die Kühlschranktür steht offen.", "Es ist noch ein Stück Pizza da.", "Niemand hat die Pflanzen gegossen.", "Deine Schuhe stehen im Flur.", "Niemand war da, als das Paket kam.", "Die Tankleuchte brennt.", "Die Musik ist sehr laut.", "Dein Fahrrad versperrt die Tür.", "Die Wäsche ist noch in der Maschine.", "Du bist dran mit Kochen.", "Wir sind schon wieder zu spät.", "Du hast auf meine Nachricht nicht geantwortet."]}, {"id": "we", "name": "Wer sind wir?", "s": ["Niemand hat entschieden, wo dieses Jahr Weihnachten ist.", "Letztes Jahr waren wir bei deinen Eltern.", "Dieses Jahr schenken wir uns nichts.", "Bei uns ist die Bescherung am Morgen.", "Irgendwer muss dieses Jahr einladen.", "Der Baum steht noch in der Garage.", "Am Freitag ist unser Jahrestag.", "Du hast unseren Jahrestag vergessen.", "Opa möchte ein paar Worte sagen.", "Wir sind neun und haben acht Stühle.", "Onkel Peter ist nicht eingeladen.", "Dein Ex kommt zur Feier.", "Deine neue Freundin ist noch nicht im Familienchat.", "Es gibt einen zweiten Familienchat.", "Das Familienfoto wurde ohne mich gemacht.", "Die Cousins wurden nicht gefragt.", "Wir haben deine Mitbewohner nie kennengelernt.", "Der Hund darf nicht mit zu Oma.", "Ich habe es von den Nachbarn erfahren.", "Bei der Begleitung steht noch nichts.", "Das sollte eigentlich nur für uns zwei sein.", "Du hast den Urlaub gebucht, ohne zu fragen.", "Wir haben abgestimmt, es stand drei zu zwei.", "Papa hat schon Ja gesagt.", "Es entscheidet immer der Älteste.", "Wir wollten das zusammen entscheiden.", "Die Kinder wurden nicht gefragt.", "Du hast die Pizza schon bestellt.", "Ich war nicht dabei, als ihr entschieden habt.", "Das haben wir schon immer so gemacht.", "Wir haben immer noch keinen Plan für Silvester.", "Die Hälfte von uns will zu Hause bleiben.", "Alle anderen haben schon geantwortet.", "Du bist die einzige Person, die einen Hund will.", "Früher haben wir zusammen gegessen.", "Es ist noch ein Schlafzimmer frei.", "Die Sitzordnung hat sich geändert.", "Mama hat das letzte Wort.", "Seit dem Sommer waren wir nicht mehr alle in einem Raum.", "Der Flug geht an Heiligabend.", "Wir brauchen einen Namen für diese Gruppe.", "Niemand hat gefragt, was ich will."]}, {"id": "work", "name": "Bei der Arbeit", "s": ["Ich habe dir gestern eine Mail geschickt.", "Die Deadline ist morgen.", "Du warst nicht im Meeting.", "Die Folien sind schon wieder anders.", "Niemand hat Protokoll geführt.", "Der Kunde hat dreimal angerufen.", "Deine Kamera ist aus.", "Die Kaffeemaschine ist schon wieder kaputt.", "Ich stand nicht in der Einladung.", "Auf dem Bericht steht dein Name.", "Das haben wir letzte Woche entschieden.", "Es ist zehn nach sechs und du bist noch da.", "Das Budget wurde gekürzt.", "Jemand hat meinen Schreibtisch gebucht.", "Die neue Kollegin fängt am Montag an.", "Niemandem wurde gesagt, wer zuständig ist.", "Das Team-Mittagessen war gestern.", "Es gibt eine neue Sitzordnung.", "Die Entscheidung fiel auf dem Flur.", "Das Projekt hat immer noch keinen Namen.", "Deine Abwesenheitsnotiz ist noch an."]}] : [{"id": "box", "name": "From the box", "s": ["The bin is full again.", "That is my jumper you are wearing.", "We are out of milk.", "Dinner is ready.", "You have been on your phone for two hours.", "It is my turn on the console.", "The dog has not been out yet.", "I was sitting there.", "The wifi is down.", "We are leaving in five minutes.", "There are clothes all over your floor.", "Your homework is still on the table.", "Grandma is coming on Sunday.", "There is a letter from your teacher.", "The car is at five percent.", "The loo roll is empty.", "You went into my room.", "The last biscuit is gone.", "We have been in this queue for twenty minutes.", "You are home late.", "It is half past nine.", "There are wet towels on the bathroom floor.", "You have a test tomorrow.", "Somebody ate my chocolate.", "The meeting started ten minutes ago.", "The printer is out of paper again.", "You are on mute."]}, {"id": "home", "name": "More from home", "s": ["The dishwasher is still full.", "Someone left the front door open.", "The lights are on in every room.", "The bus leaves in ten minutes.", "You have not touched your food.", "The tablet is at one percent.", "The remote has disappeared.", "She got a bigger piece than me.", "It is raining and we have no umbrella.", "We forgot the swimming bag.", "Your light is still on.", "My mother called again.", "The bathroom has been occupied for half an hour.", "My charger is gone again.", "Your alarm has been going for ten minutes.", "The fridge door is open.", "There is one slice of pizza left.", "Nobody has watered the plants.", "Your shoes are in the hallway.", "Nobody was in when the parcel came.", "The petrol light is on.", "The music is very loud.", "Your bike is blocking the door.", "The washing is still in the machine.", "It is your turn to cook.", "We are late again.", "You have not replied to my message."]}, {"id": "we", "name": "Who are we?", "s": ["Nobody has decided where Christmas is this year.", "Last year we were at your parents'.", "This year we are not doing presents.", "We open the presents in the morning.", "Someone has to host this year.", "The tree is still in the garage.", "It is our anniversary on Friday.", "You forgot our anniversary.", "Grandad wants to say a few words.", "There are nine of us and eight chairs.", "Uncle Pete has not been invited.", "Your ex is coming to the party.", "Your new girlfriend is not in the family chat yet.", "There is a second family chat.", "The family photo was taken without me.", "The cousins were not asked.", "We have never met your flatmates.", "The dog is not allowed at Grandma's.", "I heard it from the neighbours.", "The plus one is still blank.", "This was supposed to be just the two of us.", "You booked the holiday without asking.", "We voted, and it was three to two.", "Dad has already said yes.", "It is always the oldest who decides.", "We said we would decide together.", "The children were not asked.", "You have already ordered the pizza.", "I was not there when you decided.", "We have always done it this way.", "We still have no plan for New Year's Eve.", "Half of us want to stay in.", "Everyone else has already replied.", "You are the only one who wants a dog.", "We used to eat together.", "There is one bedroom left.", "The seating plan has changed.", "Mum has the final say.", "We have not all been in one room since summer.", "The flight leaves on Christmas Eve.", "We need a name for this group.", "Nobody has asked what I want."]}, {"id": "work", "name": "At work", "s": ["I sent you an email yesterday.", "The deadline is tomorrow.", "You were not in the meeting.", "The slides have changed again.", "Nobody took the minutes.", "The client has called three times.", "Your camera is off.", "The coffee machine is broken again.", "I was not on the invite.", "The report has your name on it.", "We decided that last week.", "It is ten past six and you are still here.", "The budget has been cut.", "Someone has booked my desk.", "The new colleague starts on Monday.", "Nobody has been told who is in charge.", "The team lunch was yesterday.", "There is a new seating plan.", "The decision was made in the corridor.", "We still have no name for the project.", "Your out of office is still on."]}];
+    var suf = lang === 'de' ? '-de' : '';
+    var liste = document.getElementById('ewg-saetze' + suf);
+    var chips = document.querySelectorAll('#ewg-chips' + suf + ' input');
     var stapel = [];
     function mischen() {
       stapel = [];
@@ -922,7 +1770,7 @@
       for (var i = 0; i < 3; i++) ps[i].textContent = stapel.pop();
     }
     chips.forEach(function (c) { c.addEventListener('change', function () { mischen(); ziehen(); }); });
-    document.getElementById('ewg-neu').addEventListener('click', ziehen);
+    document.getElementById('ewg-neu' + suf).addEventListener('click', ziehen);
     mischen(); ziehen();
   })();
 </script>
