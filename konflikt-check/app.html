@@ -90,6 +90,7 @@ body.embedded .wrap{padding:0 0 8px}
 .chip:hover{border-color:var(--green)}
 .chip.sel{border-color:var(--green);background:var(--green-tint)}
 .chip.sel.lock{border-color:var(--orange);background:var(--orange-tint)}
+.chip .ex{display:block;font-size:13px;line-height:1.35;color:var(--ink-3);margin-top:3px}
 .chip.zero{color:var(--ink-3);border-style:dashed}
 .chip.zero.sel{color:var(--ink);border-style:solid}
 .follow{margin-top:16px;padding:14px 16px;background:var(--blue-tint);display:grid;gap:10px;animation:fade .25s ease}
@@ -384,6 +385,7 @@ de:{
     les:['am ehesten {A}','am ehesten {B}','am ehesten eurer Beziehung selbst, die etwas zeigen will, was ihr beide nicht aussprechen würdet','am ehesten jemandem außerhalb von euch beiden. Dann endet er auch zwischen euch nicht, solange sich dort nichts ändert']},
   func2:{dir:'Was passt nicht mehr?',q:'Und wenn der Streit sprechen könnte: Was würde er sagen, das nicht mehr passt?',
     opts:['Wer entscheidet.','Wie nah oder wie getrennt wir sind.','Was wir voneinander erwarten dürfen.','Eine Regel oder Abmachung, die nicht mehr trägt.','Weiß ich nicht.'],
+    ex:['Eine Seite entscheidet bisher alles, und die andere macht das nicht mehr mit.','Eine Seite braucht mehr Abstand oder mehr Nähe, als die bisherige Form hergibt.','Wer was trägt, ist ungerecht verteilt, oder eine Rolle passt nicht mehr.','Etwas gilt nur noch, weil es immer so war. Oder ein Tabu will auf den Tisch.'],
     les:['die alte Verteilung, wer hier das Sagen hat,','die Nähe oder der Abstand, den ihr bisher hattet','das, was ihr bisher voneinander erwarten durftet,','eine Abmachung, die früher getragen hat']},
   res:{
     h:'Die Auswertung',
@@ -657,6 +659,7 @@ en:{
     les:['most likely {A}','most likely {B}','most likely your relationship itself, which wants to show something neither of you would say out loud','most likely someone outside the two of you. Then it will not end between you either, as long as nothing changes there']},
   func2:{dir:'What no longer fits?',q:'And if the conflict could speak: what would it say no longer fits?',
     opts:['Who decides.','How close or how separate we are.','What we may expect of each other.','A rule or agreement that no longer holds.','I don\'t know.'],
+    ex:['One side has decided everything so far, and the other no longer goes along with it.','One side needs more distance or more closeness than the current set-up allows.','Who carries what is unfairly shared out, or a role no longer fits.','Something only still applies because it always has. Or a taboo wants to be put on the table.'],
     les:['the old arrangement of who has the say here','the closeness or distance you have had so far','what you have been allowed to expect of each other','an agreement that used to hold']},
   res:{
     h:'The result',
@@ -907,7 +910,7 @@ function renderFunc(sc,k){
   const F=k===1?T.func1:T.func2;
   const opts=(k===1&&S.role===0)?F.optsSelf:F.opts;
   const cur=k===1?S.f1:S.f2;
-  sc.innerHTML=`<div><p class="q-dir">${F.dir}</p><p class="q">${F.q}</p><div class="chips" id="chips">${opts.map((o,j)=>`<button class="chip${cur===j?' sel':''}" type="button" data-j="${j}">${esc(fill(o,ctx()))}</button>`).join('')}</div></div>`;
+  sc.innerHTML=`<div><p class="q-dir">${F.dir}</p><p class="q">${F.q}</p><div class="chips" id="chips">${opts.map((o,j)=>`<button class="chip${cur===j?' sel':''}" type="button" data-j="${j}">${esc(fill(o,ctx()))}${F.ex&&F.ex[j]?`<span class="ex">${esc(F.ex[j])}</span>`:''}</button>`).join('')}</div></div>`;
   $$('#chips .chip').forEach(b=>b.onclick=()=>{if(k===1)S.f1=+b.dataset.j;else S.f2=+b.dataset.j;$$('#chips .chip').forEach(x=>x.classList.toggle('sel',x===b));setNext(true)});
   nav(sc,cur!==null,k===2?T.toResult:T.next);
 }
