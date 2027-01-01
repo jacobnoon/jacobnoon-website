@@ -42,6 +42,17 @@
   @media (max-width: 700px) { .ewg-figur { max-width: 220px; margin: 0 auto; } .ewg-desc { margin-left: auto; margin-right: auto; } }
 
   .ewg-gen { padding: 3rem 1.5rem 4rem; }
+  .ewg-filme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  @media (max-width: 800px) { .ewg-filme { grid-template-columns: 1fr; } }
+  .ewg-film video { width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border-radius: 16px; background: #111114; display: block; }
+  .ewg-film h3 { margin: 0 0 .35rem; }
+  .ewg-film p { margin: 0 0 1rem; }
+  .ewg-var { padding: 0 1.5rem 4rem; }
+  .ewg-var h2 { margin: 0 0 .5rem; }
+  .ewg-var__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+  @media (max-width: 800px) { .ewg-var__grid { grid-template-columns: 1fr; } }
+  .ewg-var__fuer { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #4CC265; margin: 0 0 .25rem; }
+
   .ewg-gen__grid { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 3rem; align-items: start; }
   @media (max-width: 800px) { .ewg-gen__grid { grid-template-columns: 1fr; gap: 2.5rem; } }
   .ewg-karte { background: #fff; border: 4px solid #111114; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
@@ -97,6 +108,7 @@
     <a href="/earwego" class="ewg-kopf__marke">Ear We Go</a>
     <nav aria-label="Ear We Go">
       <a href="/earwego">Characters</a>
+      <a href="/earwego/play/">How to play</a>
       <a href="/earwego/situations/">Situations</a>
       <span class="ewg-lang"><button type="button" data-ewg-set="de">DE</button><button type="button" data-ewg-set="en" aria-current="true">EN</button></span>
     </nav>
@@ -824,6 +836,26 @@
 </nav>
 </article>
 
+<article class="ewg-seite" data-ewg="play" data-titel="How to play" hidden>
+<div class="character-hero" style="--sto-color:#fff;">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← All characters</a>
+    <div class="character-tag" style="background:#fff;color:#111114;">How to play</div>
+    <h2 class="ewg-name">Watch, then play.</h2>
+    <p class="ewg-desc">Two short films. After the first one you can start. The second adds the scene.</p>
+  </div>
+</div>
+<div class="container ewg-gen">
+  <div class="ewg-filme"><div class="ewg-film"><h3>The basic game</h3><p>Say it, hear it, guess it. About 75 seconds.</p><video controls playsinline preload="none" poster="/earwego-film-1.jpg"><source src="/earwego-film-1.mp4" type="video/mp4"></video></div><div class="ewg-film"><h3>Level 2 · The scene</h3><p>Once guessing works: play on, driven by a hidden need. About 70 seconds.</p><video controls playsinline preload="none" poster="/earwego-film-2.jpg"><source src="/earwego-film-2.mp4" type="video/mp4"></video></div></div>
+  <p class="ewg-tip" style="margin-top:1.5rem;">The films are in German for now. The cards in your box carry all the rules in English.</p>
+  <div class="character-block" style="margin-top:3rem;">
+    <h3>In short</h3>
+    <ul><li><strong>Say:</strong> draw a voice in secret and say the sentence that character’s way.</li><li><strong>Hear:</strong> your neighbour draws an ear in secret and answers that character’s way.</li><li><strong>Guess:</strong> everyone else counts “One, two, three, voice!” and slaps a colour, then “One, two, three, ear!”</li><li><strong>Points:</strong> 1 for getting both colours right. 1 each for voice and ear if someone spotted them.</li><li><strong>After each round:</strong> “Back, shuffle, left.” Both decks move one seat left.</li></ul>
+  </div>
+  <p style="margin-top:2.5rem;"><a href="/earwego/situations/" class="btn btn--primary">More situations and variants</a></p>
+</div>
+</article>
+
 <article class="ewg-seite" data-ewg="situations" data-titel="Situations" hidden>
 <div class="character-hero" style="--sto-color:#fff;">
   <div class="container">
@@ -878,6 +910,11 @@
     </div>
   </div>
 </div>
+<div class="container ewg-var" id="varianten">
+  <h2>Variants</h2>
+  <p>Four ways to change the game once the basic round runs smoothly.</p>
+  <div class="ewg-var__grid"><div class="character-block"><p class="ewg-var__fuer">For improvisers</p><h3>Character and need together</h3><p>In level 2 the voice keeps the character and plays the need on top. Billie the Boss who needs closeness is harder to play and harder to guess. Points as in level 2.</p></div><div class="character-block"><p class="ewg-var__fuer">For the stage</p><h3>Open stage</h3><p>No guessing, no points. Turn over a situation, two players stand up and play. The audience directs: whoever slaps a colour card decides which colour the next line has to be. The scene ends when someone calls “Last line, big finish!”</p></div><div class="character-block"><p class="ewg-var__fuer">For trainers</p><h3>In a circle of chairs</h3><p>After each lap two players swap seats. That mixes the pairs in groups that do not sit round a table, and everyone gets a new neighbour.</p></div><div class="character-block"><p class="ewg-var__fuer">For two and an audience</p><h3>The Yes-exactly show</h3><p>Two players pick a question that divides people, for example: a speed limit, yes or no? One argues for, one against, each prepares three points. Then they debate. The rule: before you make your own point, sum up what you have just heard, the way Max the Mirror listens. Your opponent reacts honestly. A nod scores 1 point, a “Yes” 2 points, a “Yes, exactly!” 3 points. It ends when all six points have been made.</p></div></div>
+</div>
 <nav class="char-nav" aria-label="Characters">
   <div class="char-nav__inner">
     <a href="/earwego/robin/" class="char-nav__item">Robin</a>
@@ -912,6 +949,7 @@
     <a href="/earwego" class="ewg-kopf__marke">Schnabel trifft Ohr</a>
     <nav aria-label="Schnabel trifft Ohr">
       <a href="/earwego">Figuren</a>
+      <a href="/earwego/play/">So geht’s</a>
       <a href="/earwego/situations/">Situationen</a>
       <span class="ewg-lang"><button type="button" data-ewg-set="de" aria-current="true">DE</button><button type="button" data-ewg-set="en">EN</button></span>
     </nav>
@@ -1639,6 +1677,26 @@
 </nav>
 </article>
 
+<article class="ewg-seite" data-ewg="play" data-titel="So geht’s" hidden>
+<div class="character-hero" style="--sto-color:#fff;">
+  <div class="container">
+    <a href="/earwego" class="ewg-zurueck">← Alle Figuren</a>
+    <div class="character-tag" style="background:#fff;color:#111114;">Anleitung</div>
+    <h2 class="ewg-name">Anschauen, dann spielen.</h2>
+    <p class="ewg-desc">Zwei kurze Filme. Nach dem ersten könnt ihr loslegen. Der zweite bringt die Szene dazu.</p>
+  </div>
+</div>
+<div class="container ewg-gen">
+  <div class="ewg-filme"><div class="ewg-film"><h3>Das Grundspiel</h3><p>Sagen, hören, raten. Etwa 75 Sekunden.</p><video controls playsinline preload="none" poster="/earwego-film-1.jpg"><source src="/earwego-film-1.mp4" type="video/mp4"></video></div><div class="ewg-film"><h3>Stufe 2 · Die Szene</h3><p>Wenn das Raten sitzt: weiterspielen, angetrieben von einem geheimen Bedürfnis. Etwa 70 Sekunden.</p><video controls playsinline preload="none" poster="/earwego-film-2.jpg"><source src="/earwego-film-2.mp4" type="video/mp4"></video></div></div>
+  
+  <div class="character-block" style="margin-top:3rem;">
+    <h3>Kurz gesagt</h3>
+    <ul><li><strong>Sagen:</strong> Zieh geheim einen Schnabel und sag den Satz wie diese Figur.</li><li><strong>Hören:</strong> Deine Nachbarin zieht geheim ein Ohr und antwortet wie diese Figur.</li><li><strong>Raten:</strong> Alle anderen zählen „Eins, zwei, drei, Schnabel!“ und klatschen auf eine Farbe, dann „Eins, zwei, drei, Ohr!“</li><li><strong>Punkte:</strong> 1 für beide Farben richtig. Je 1 für Schnabel und Ohr, wenn jemand sie erkannt hat.</li><li><strong>Nach jeder Runde:</strong> „Zurück, mischen, links.“ Beide Stapel wandern einen Platz nach links.</li></ul>
+  </div>
+  <p style="margin-top:2.5rem;"><a href="/earwego/situations/" class="btn btn--primary">Mehr Situationen und Varianten</a></p>
+</div>
+</article>
+
 <article class="ewg-seite" data-ewg="situations" data-titel="Situationen" hidden>
 <div class="character-hero" style="--sto-color:#fff;">
   <div class="container">
@@ -1692,6 +1750,11 @@
       <p class="ewg-tip">„Wer sind wir?“ passt am besten, wenn ihr das Spiel schon kennt. Diese Sätze haben keine richtige Antwort, die Ohren machen den Unterschied.</p>
     </div>
   </div>
+</div>
+<div class="container ewg-var" id="varianten">
+  <h2>Varianten</h2>
+  <p>Vier Arten, das Spiel zu verändern, wenn die Grundrunde sitzt.</p>
+  <div class="ewg-var__grid"><div class="character-block"><p class="ewg-var__fuer">Für Improerfahrene</p><h3>Figur und Bedürfnis zusammen</h3><p>In Stufe 2 behält der Schnabel seine Figur und spielt das Bedürfnis obendrauf. Billie Boss mit dem Bedürfnis Nähe ist schwerer zu spielen und schwerer zu erraten. Punkte wie in Stufe 2.</p></div><div class="character-block"><p class="ewg-var__fuer">Für die Bühne</p><h3>Offene Bühne</h3><p>Kein Raten, keine Punkte. Eine Situation aufdecken, zwei stehen auf und spielen. Das Publikum führt Regie: Wer auf eine Farbkarte klatscht, bestimmt, in welcher Farbe der nächste Satz kommen muss. Die Szene endet, wenn jemand ruft: „Letzter Satz, großes Finale!“</p></div><div class="character-block"><p class="ewg-var__fuer">Für Trainings</p><h3>Im Stuhlkreis</h3><p>Nach jeder Tischrunde tauschen zwei Personen die Plätze. So mischen sich die Paare auch dort, wo niemand um einen Tisch sitzt, und alle bekommen neue Nachbarn.</p></div><div class="character-block"><p class="ewg-var__fuer">Für zwei und Publikum</p><h3>Die Ja-genau-Show</h3><p>Zwei nehmen eine Streitfrage, zum Beispiel: Tempolimit, ja oder nein? Eine Person ist dafür, eine dagegen, jede bereitet drei Argumente vor. Dann wird diskutiert. Die Regel: Bevor du dein eigenes Argument bringst, fasst du zusammen, was du gerade gehört hast, so wie Max Mitgefühl zuhört. Dein Gegenüber reagiert ehrlich. Ein Nicken gibt 1 Punkt, ein „Ja“ 2 Punkte, ein „Ja, genau!“ 3 Punkte. Schluss ist, wenn alle sechs Argumente gefallen sind.</p></div></div>
 </div>
 <nav class="char-nav" aria-label="Figuren">
   <div class="char-nav__inner">
